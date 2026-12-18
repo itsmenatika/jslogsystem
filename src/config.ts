@@ -389,7 +389,7 @@ const default_configData: configDataProvide | {
     LogDirectory: "logs",
     latestLog: "latest.txt",
     getVersionData(): string {
-        return "The new beginning";
+        return "nya CATS";
     },
     logFileHeader(){
         const dateObj = new Date();
@@ -426,7 +426,7 @@ const default_configData: configDataProvide | {
     tempLatest: "temp",
     legacy: constructLegacyData(),
 
-    logSystemVersion: [1.35, "1.35"],
+    logSystemVersion: [1.36, "1.36"],
 
     commandTable: {},
 
