@@ -4,7 +4,7 @@ import { useWith, useWithAsync } from "../tools/useWith.js";
 import { info, success, warning } from "../log.js";
 import { smartArgs } from "../tools/argsManipulation.js";
 import { setTimeout as g } from "timers/promises";
-import { runFrom } from "../apis/commands/osApis/orginalCwd.js";
+import { runFrom } from "../apis/system/orginalCwd.js";
 
 const commandTable = quickCmdWithAliases("restart", {
     usageinfo: "restart",

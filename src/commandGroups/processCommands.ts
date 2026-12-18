@@ -6,6 +6,8 @@ import { commandTable as remove} from "../commands/remove.js";
 import { commandTable as clipboard} from "../commands/clipboard.js";
 import { commandTable as start} from "../commands/start.js";
 import { commandTable as open} from "../commands/open.js";
+import { commandTable as moduls} from "../commands/module.js";
+
 import { cmdTableToCommandCompounts } from "../tools/commandCreatorTools.js";
 import { commandCollection } from "../tools/commandCollection.js";
 
@@ -17,7 +19,8 @@ const commandTable = {
     ...remove,
     ...clipboard,
     ...start,
-    ...open
+    ...open,
+    ...moduls
 };
 
 const compounds = cmdTableToCommandCompounts(commandTable);

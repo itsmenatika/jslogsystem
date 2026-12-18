@@ -42,7 +42,7 @@ const commandTable = quickCmdWithAliases("call", {
         }
 
         // prepare args
-        const argsToBeUsed = args.slice(0, -1);
+        const argsToBeUsed = args.slice(1, -1);
 
         // execute
         let res: any = void 0;

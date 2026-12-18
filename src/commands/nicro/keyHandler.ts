@@ -5,7 +5,7 @@ import { saveEverything } from "./save.js";
 import { cdDummy } from "../../apis/allApis.js";
 import { basename } from "node:path";
 import { clearStack, insertText, removeText, undo } from "./textEdit.js";
-import { clipboardGetContent, clipboardSetContent } from "../../apis/commands/osApis/clipboard.js";
+import { clipboardGetContent, clipboardSetContent } from "../../apis/system/clipboard.js";
 import { pos2D } from "../../apis/terminal/screenBuffer.js";
 
 

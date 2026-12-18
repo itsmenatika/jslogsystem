@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync } from "fs";
-import { cd } from "../apis/commands/osApis/filesystem.js";
+import { cd } from "../apis/system/filesystem.js";
 import { collection } from "../commandGroups/all.js";
 import { configDataProvide, constructConfig } from "../config.js";
 import { setupInHandlerListener } from "../in.js";

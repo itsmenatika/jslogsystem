@@ -174,6 +174,26 @@ class logNode{
         // return without the last dot
         return toReturn.slice(0, toReturn.length - 1);
     }
+
+    expand(by: string): logNode{
+        return new logNode(by, this);
+    }
+
+    reduce(): logNode | undefined{
+        return this.parent;
+    }
+
+    getRoot(): string{
+        if(!this.parent) return this.name;
+
+        let par = this.parent;
+
+        while(par.parent){
+            par = par.parent;
+        }
+
+        return par.name;
+    }
 }
 
 

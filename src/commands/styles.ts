@@ -4,7 +4,7 @@ import { useWith, useWithAsync } from "../tools/useWith.js";
 import { info, success, warning } from "../log.js";
 import { smartArgs } from "../tools/argsManipulation.js";
 import { setTimeout as g } from "timers/promises";
-import { runFrom } from "../apis/commands/osApis/orginalCwd.js";
+import { runFrom } from "../apis/system/orginalCwd.js";
 import { deregisterStyle, getExactStyle, registerStyle, styleExists, stylesNames } from "../styles/common.js";
 import { cdDummy, expectedError, isSafe, logTimeStamp } from "../apis/allApis.js";
 import { join } from "path";
@@ -22,7 +22,7 @@ const longdeschelp = multiLineConstructor(
     "styles tojson <name> <- dumps JSON from a style",
     "styles entry <name> <entrypath> <- gets an entry from a style",
     "styles edit <name> <entrypath> <value> -> edits an entry",
-    "styles fork <name> -> forks a style",
+    "styles fork <name> <entrypath> -> forks a style",
     "styles rename <name <newname> -> renames a style (it doesnt change identificator field"
 )
 

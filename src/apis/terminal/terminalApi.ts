@@ -12,7 +12,8 @@ import { consoleWrite } from "../../out.js";
 import { cache } from "./cache.js";
 import { configData, constructStyles, logsReceiveType, terminalStyles } from "../../config.js";
 import { colorTable, colorTableProvide, terminalStylesProvide } from "../../styles/common.js";
-
+import { createTerminalQuick } from "./terminalMiddleApi.js";
+import { inspect } from "util";
 
 interface forkOptionsProvide{
     inheritStreams?: boolean,
@@ -401,15 +402,11 @@ class terminalApi extends connectedToSpecificTerminal{
      * 
      * @param name the name of a new terminal
      * @param data the data of that terminal
-     * @param hello whether to print a hello message
-     * @param setupListener whether to automatically setup a listener on provided in
      * @returns 
      */
-    static create(
+    static async create(
         name: string,
-        data: terminalCreateData = {}, 
-        hello: boolean = true,
-        setupListener: boolean = true
+        data: terminalCreateData = {}
         ){
         // create a data
         const d = {
@@ -426,26 +423,35 @@ class terminalApi extends connectedToSpecificTerminal{
             throw new logSystemError(`terminal with the name '${name}' already do exist!`);
         }
         
+        
         // create terminal
-        const ses = createNewTerminal(
+        const suc = await createTerminalQuick(
             name, d
         );
 
         // if that was not possible        
-        if(!ses){
-            throw new logSystemError("UNKOWN EXCEPTION. NO VALID SESSION COULD BE CREATED");
+        if(!suc){
+            throw new logSystemError("UNKNOWN EXCEPTION. NO VALID SESSION COULD BE CREATED");
+        }
+
+        const session = getTerminal(name);
+
+
+
+        if(!session){
+             throw new logSystemError("UNKNOWN EXCEPTION. NO VALID SESSION COULD BE CREATED");
         }
         
         // send a hello message
-        if(hello)
-        welcome(ses);
+        // if(hello)
+        // welcome(ses);
 
-        // setup listener
-        if(ses.in.getStream() && setupListener){
-            setupInHandlerListener(ses);
-        }
+        // // setup listener
+        // if(ses.in.getStream() && setupListener){
+        //     setupInHandlerListener(ses);
+        // }
 
-        const myself = new terminalApi(ses);
+        const myself = new terminalApi(session);
 
         // add to global
         if(data.config?.useAddToGlobalAs){
@@ -470,8 +476,8 @@ class terminalApi extends connectedToSpecificTerminal{
      * @param hello whether to print a hello message
      * @returns 
      */
-    create(name: string, data: terminalCreateData = {}, hello: boolean = true){
-        const api =  terminalApi.create(name, data, hello);
+    async create(name: string, data: terminalCreateData = {}, hello: boolean = true){
+        const api = await terminalApi.create(name, data);
 
         // adding to global space
         if(api.config.useAddToGlobalAs){

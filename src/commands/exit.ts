@@ -16,6 +16,7 @@ const commandTable = quickCmdWithAliases("exit", {
         })
         .join(" ").trim();
         
+        
         exitCode = exitCode ? exitCode : 0;
         // log(LogType.CRASH, "The execution was manually stopped by EXIT COMMAND with code: "+ exitCode);
         // process.stdout.write("\x1b[0m");

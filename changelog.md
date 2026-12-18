@@ -2,8 +2,41 @@
 
 ## 1.3X
 
-### 
+### 1.3.6
 
+tools:
+  * expandLogNode added
+
+removed:
+* useless comments
+
+command changes:
+  * added terminal size
+
+commands added:
+  * module -> allows to manage dynamic modules
+  * npm -> allows to manage npm manager
+  * ping -> allows to ping a website
+  * grep -> linux grep
+  * mkdir -> creates directories
+  * move -> moves files and directories
+  * touch -> allows you to touch files
+
+bugfixes:
+  * crashing while creating new terminal
+  * process unexpected warning crashes
+  * cat now reports correct name
+  * "log" command accepted forbidden types
+  * "log" command displayed not its own help
+  * dir <FILE> doesn't produce an uncaught exception anymore. It's detected now
+
+api changes:
+  * more tools in filesystem api
+  * os apis were moved from commands/osApis to a new system directory
+  * filesystem api has been rebuilt
+  * command execution api now has fallback error reporter
+  * logNode has now: reduce, expand and getRoot
+  
 ### 1.3.5
 
 bugfixes:

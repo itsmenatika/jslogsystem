@@ -7,7 +7,7 @@ import { clearConsole } from "../../tools/clearConsole.js";
 import { consoleShortHand } from "../../tools/consoleShortHand.js";
 import { listenersTable, logSystemError, streamWrapper, StreamWrapperProxyOut, withWriteFunc } from "../../ultrabasic.js";
 import { screenWrite } from "../../out.js";
-import { addEntryToStack, defaultMouseConfiguration, mouseStackPop, setMouseModeAccordingToTopOfTheStack } from "../commands/osApis/mouse.js";
+import { addEntryToStack, defaultMouseConfiguration, mouseStackPop, setMouseModeAccordingToTopOfTheStack } from "../system/mouse.js";
 import { setTimeout } from "timers";
 
 

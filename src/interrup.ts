@@ -6,12 +6,14 @@ import { consoleColors, formatError } from "./texttools.js";
 import { actualCrash } from "./tools/exit.js";
 
 enum interrupType{
-    sigint
+    sigint,
+    warning
 }
 
 enum interrupReasonType{
     ctrlc,
-    processSignal
+    processSignal,
+    internal
 }
 
 
@@ -41,6 +43,7 @@ function internalInterupHandlerSIGINT(
 
     actualCrash(`The execution was manually stopped by ${mes}!`, data.author, -1);
 }
+
 
 
 type singleCallback = [string, (...args: any) => void];
@@ -77,6 +80,7 @@ function setUpInterrupsForProcess(session: getTerminalOPJTYPE): singleCallback[]
             actualCrash("process uncaughtException: " + formatError(err));
         }
 
+        ses.procLinked.removeAllListeners("uncaughtException");
         ses.procLinked.addListener("uncaughtException", uncaughtExceptionFunc);
         toRet.push(["uncaughtException", uncaughtExceptionFunc]);
 
@@ -88,9 +92,10 @@ function setUpInterrupsForProcess(session: getTerminalOPJTYPE): singleCallback[]
         toRet.push(["message", messageFunc]);
 
         const warningFunc = (warn: unknown) => {
-            log(LogType.SIGNAL, "warning: " + warn, undefined, ses);
+            log(LogType.WARNING, "warning: " + warn, undefined, ses);
         }
 
+        ses.procLinked.removeAllListeners("warning");
         ses.procLinked.addListener("warning", warningFunc);
         toRet.push(["warning", warningFunc]);
 
@@ -98,6 +103,7 @@ function setUpInterrupsForProcess(session: getTerminalOPJTYPE): singleCallback[]
 
     return toRet;
 }
+
 
 function unregisterInterrups(proc: typeof process, data: singleCallback[]){
     for(const [name, func] of data){

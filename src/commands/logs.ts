@@ -7,7 +7,7 @@ import { combineColors, consoleColors, multiLineConstructor } from "../texttools
 import { smartArgs } from "../tools/argsManipulation.js";
 import { quickCmdWithAliases } from "../tools/commandCreatorTools.js";
 import { multiDisplayer } from "../tools/multiDisplayer.js";
-import { logLocs } from "../apis/commands/osApis/filesystem.js";
+import { logLocs } from "../apis/system/filesystem.js";
 import { basename, join } from "path";
 import { createUnzip } from "zlib";
 import { Duplex } from "stream";

@@ -1,5 +1,5 @@
 import { commandContext } from "../apis/commands/types.js";
-import { cd } from "../apis/commands/osApis/filesystem.js";
+import { cd } from "../apis/system/filesystem.js";
 import { log, LogType } from "../log.js";
 import { removeInternalArguments, smartArgs } from "../tools/argsManipulation.js";
 import { cmdTableToCommandCompounts, quickCmdWithAliases } from "../tools/commandCreatorTools.js";

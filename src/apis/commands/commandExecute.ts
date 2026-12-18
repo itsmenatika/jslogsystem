@@ -218,6 +218,9 @@ async function commandInternalExec(
 
     if(!op.onlyReturn)
     textboxVisibility(false, session);
+    try{
+
+
 
     let res;
     let prints = 0;
@@ -267,18 +270,25 @@ async function commandInternalExec(
         log(LogType.ERROR, `unclosed quotas: ${consoleColors.FgWhite}${text.slice(0, quotasFin)}${consoleColors.BgRed}${text.slice(quotasFin)}${consoleColors.Reset}`, "console", session);
     }
 
-    if(!Object.hasOwn(session.flags, 'dontChangeTextboxVisiblity') && !op.onlyReturn){
-        // printTextBox(session);
-        textboxVisibility(prev, session);
-    }
-    else{
-        delete session.flags['dontChangeTextboxVisiblity'];
-    }
 
-    // unblock input
-    session.blockTextboxTyping = false;
 
     return res;
+
+    } catch(error){
+        log(LogType.ERROR, `unknown error occured during command internal execution:\n${error}`);
+    }
+    finally{
+        if(!Object.hasOwn(session.flags, 'dontChangeTextboxVisiblity') && !op.onlyReturn){
+            // printTextBox(session);
+            textboxVisibility(prev, session);
+        }
+        else{
+            delete session.flags['dontChangeTextboxVisiblity'];
+        }
+
+        // unblock input
+        session.blockTextboxTyping = false;
+    }
 }
 
 

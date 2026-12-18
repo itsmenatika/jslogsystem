@@ -1,7 +1,7 @@
 import { inspect } from "util";
-import { screenWrite } from "../../../out.js";
-import { getTerminalOPJ, getTerminalOPJTYPE, mouseEventReportingType, mouseReportingFormat, mouseStackEntry } from "../../../programdata.js";
-import { ansiEscape } from "../../../texttools.js";
+import { screenWrite } from "../../out.js";
+import { getTerminalOPJ, getTerminalOPJTYPE, mouseEventReportingType, mouseReportingFormat, mouseStackEntry } from "../../programdata.js";
+import { ansiEscape } from "../../texttools.js";
 
 
 const defaultMouseConfiguration: mouseStackEntry = {

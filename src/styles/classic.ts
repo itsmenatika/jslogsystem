@@ -7,7 +7,6 @@ const style = registerStyle(
         styleIdentity: "classic",
         singleLogGroupText: "┄┅",
         lastLogGroupText: "░",
-        // 2013-03-11 19:15:33 [INFO] <[Owner]Mythcartoonist> Hello!
         logDisplayed: `{colors.date}{formattedDate}{color.Reset} {logTypeString} {colors.who}{who}{color.Reset}: {colors.currentGroupString_color}{currentGroupString}{color.Reset}{logColor}{message}{color.Reset}\n`,
         logWritten: `{formattedDate} {logTypeString} {who}: {currentGroupString}{message}\n`,
         inputTextbox: `{colors.textboxin_cwd}{cwd}{color.Reset}\\$ {color.Reset}{colors.textboxin_common}{beforeSelected}{colors.textboxin_selected}{selected}{color.Reset}{colors.textboxin_common}{afterSelected}{color.Reset}`,

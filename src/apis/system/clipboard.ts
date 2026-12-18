@@ -1,8 +1,8 @@
 import clipboard from "clipboardy";
-import { connectedToSpecificTerminal, getTerminalOPJ, getTerminalOPJTYPE } from "../../../programdata.js";
-import { logSystemError } from "../../../ultrabasic.js";
-import { debug } from "../../../log.js";
-import { terminalEnvVarGet } from "../../allApis.js";
+import { connectedToSpecificTerminal, getTerminalOPJ, getTerminalOPJTYPE } from "../../programdata.js";
+import { logSystemError } from "../../ultrabasic.js";
+import { debug } from "../../log.js";
+import { terminalEnvVarGet } from "../allApis.js";
 
 
 const ENVFLAGTOFORCE: string = "FORCESIMCLIPBOARD";

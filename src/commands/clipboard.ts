@@ -1,5 +1,5 @@
 import { expectedError  } from "../apis/commands/commandSpecialTypes.js";
-import { askForClipboardManager } from "../apis/commands/osApis/clipboard.js";
+import { askForClipboardManager } from "../apis/system/clipboard.js";
 import { multiLineConstructor } from "../texttools.js";
 import { isEndingCommand, removeInternalArguments } from "../tools/argsManipulation.js";
 import { cmdTableToCommandCompounts, quickCmdWithAliases } from "../tools/commandCreatorTools.js";

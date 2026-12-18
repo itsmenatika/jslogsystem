@@ -3,6 +3,9 @@ import { commandTable as dir} from "../commands/dir.js";
 import { commandTable as remove} from "../commands/remove.js";
 import { commandTable as cat} from "../commands/cat.js";
 import { commandTable as wc} from "../commands/wc.js";
+import { commandTable as mkdir} from "../commands/mkdir.js";
+import { commandTable as touch} from "../commands/touch.js";
+import { commandTable as move} from "../commands/move.js";
 import { cmdTableToCommandCompounts } from "../tools/commandCreatorTools.js";
 import { commandCollection } from "../tools/commandCollection.js";
 
@@ -11,7 +14,10 @@ const commandTable = {
     ...dir,
     ...remove,
     ...cat,
-    ...wc
+    ...wc,
+    ...mkdir,
+    ...touch,
+    ...move
 };
 
 const compounds = cmdTableToCommandCompounts(commandTable);

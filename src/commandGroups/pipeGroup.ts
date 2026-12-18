@@ -13,6 +13,7 @@ import { commandTable as tonext } from "../commands/tonext.js";
 import { commandTable as cleanview } from "../commands/cleanview.js";
 import { commandTable as spacetoarguments } from "../commands/spacetoarguments.js";
 import { commandTable as isRedacted } from "../commands/isredacted.js";
+import { commandTable as grep } from "../commands/grep.js";
 import { cmdTableToCommandCompounts } from "../tools/commandCreatorTools.js";
 import { commandCollection } from "../tools/commandCollection.js";
 
@@ -31,7 +32,8 @@ const commandTable = {
     ...tonext,
     ...spacetoarguments,
     ...cleanview,
-    ...isRedacted
+    ...isRedacted,
+    ...grep
 };
 
 const compounds = cmdTableToCommandCompounts(commandTable);

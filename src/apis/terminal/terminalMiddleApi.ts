@@ -4,7 +4,7 @@ import { setUpInterrupsForProcess } from "../../interrup.js";
 import { createNewTerminal, getTerminal, getTerminalOPJ, getTerminalOPJTYPE, removeTerminal, sessionState, terminalCreateData } from "../../programdata.js"
 import { welcome } from "../../tools/welcome.js";
 import { cd } from "../allApis.js";
-import { constructConfig } from "../../config.js";
+import { constructConfig, constructStyles } from "../../config.js";
 import { access, mkdir, stat, writeFile, readFile } from "fs/promises";
 import { logSystemError } from "../../ultrabasic.js";
 import { hideCursorCODE } from "../../texttools.js";
@@ -27,6 +27,8 @@ import { printTextBox } from "../../formatingSessionDependent.js";
  */
 async function createTerminalQuick(name: string, data: terminalCreateData): Promise<boolean>{
     const config = constructConfig(data.config);
+    // config.styles = constructStyles(config.styles || {});
+    // console.log(config.styles, data);
 
     if(
         data.fileout !== null

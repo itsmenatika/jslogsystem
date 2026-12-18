@@ -116,7 +116,7 @@ const commandTable = quickCmdWithAliases("cat", {
                             lineNumber = ln;
                             data.push(forceNewLine ? fromInput + "\n" : fromInput);
                         } catch (error) {
-                            return expectedError("Error handling standard input");
+                            return expectedError("Error handling file: " + one);
                         }
                     }
                 }

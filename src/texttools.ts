@@ -516,6 +516,9 @@ function capitalize(text: string): string{
     return text.replace(/\b\w/g, c => c.toUpperCase());
 }
 
+
+
+
 export {
     multiLineConstructor,
     consoleColor, consoleColorsMulti, consoleColorRGB, allColorType,

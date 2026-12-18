@@ -9,6 +9,8 @@ import { terminalApi } from "./apis/terminal/terminalApi.js";
 import { internalInterupHandlerSIGINT, interrupReasonType } from "./interrup.js";
 import stringWidth from "string-width";
 import stripAnsi from "strip-ansi";
+import { quickLog } from "./tools/quickLog.js";
+import { inspect } from "util";
 
 const allowedKeysToWrite: string = "abcdefghijklmnopqrstuxwvyz" + "abcdefghijklmnopqrstuxwvyz".toUpperCase() + "1234567890" + "!@#$%^*()" + "`~-_+\\|'\";:,<.>?" + "[{}]" + " " + "!@#$%^&*=~`'/";
 
@@ -175,8 +177,10 @@ async function inHandler(data: any, ses: terminalSession){
         }
 
 
+        // quickLog(inspect(data));
         // backspace
-        if(data.includes("\b")){
+        if(data.includes("\b") || data.includes("\x7F")){
+            
             // sync the relative pos if it's not in raw mode
             // const isRaw = !!(ses.out.getStream() as typeof process.stdin).isRaw;
 

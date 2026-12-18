@@ -510,7 +510,7 @@ function constructConfig(data: configDataProvide = {}): configData{
     }
 
 
-    newConfig.styles = newConfig.styles;
+    newConfig.styles = constructStyles(newConfig.styles || {});
 
     // for(let [path, val] of Object.entries(toSet)){
     //     Object.defineProperty(newConfig, path, {

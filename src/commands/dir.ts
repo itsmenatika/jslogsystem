@@ -1,5 +1,5 @@
 import { commandContext } from "../apis/commands/types.js";
-import { cd, cdDummy, getCwdToShow, getCwdToShowFromString, isAccessPossible } from "../apis/commands/osApis/filesystem.js";
+import { cd, cdDummy, getCwdToShow, getCwdToShowFromString, isAccessPossible } from "../apis/system/filesystem.js";
 import { log, LogType } from "../log.js";
 import { smartArgs } from "../tools/argsManipulation.js";
 import { cmdTableToCommandCompounts, quickCmdWithAliases } from "../tools/commandCreatorTools.js";
@@ -137,8 +137,22 @@ const commandTable = quickCmdWithAliases("directory", {
 
 
         }
+
+        try {
+            const data = await stat(toGo);
+            if(!data.isDirectory()){
+                return expectedError("It's not a directory");
+            }
+        } catch (error) {
+            return expectedError("It was not possible to read that directory");
+        }
         
-        const inside = await readdir(toGo, {withFileTypes: true});
+        let inside;
+        try {
+            inside = await readdir(toGo, {withFileTypes: true});
+        } catch (error) {
+            return expectedError("It was not possible to read that directory");
+        }
 
         if(!args.isEnding){
             const toRet: Array<any> = [];

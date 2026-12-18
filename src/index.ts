@@ -31,7 +31,7 @@ import { STYLE_DEFAULT } from "./styles/default.js";
 import { STYLE_CLEAN } from "./styles/clean.js";
 import { STYLE_CLEANSIGNS } from "./styles/clean_signs.js";
 import { STYLE_CLASSIC } from "./styles/classic.js";
-import { runFrom } from "./apis/commands/osApis/orginalCwd.js";
+import { runFrom } from "./apis/system/orginalCwd.js";
 
 export {
     // *****

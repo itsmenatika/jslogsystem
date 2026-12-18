@@ -1,5 +1,5 @@
 // commands
-export * from "./commands/osApis/allOsApis.js";
+export * from "./system/allOsApis.js";
 
 export * from "./commands/bindApi.js";
 export * from "./commands/commandApis.js";

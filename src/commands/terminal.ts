@@ -20,7 +20,7 @@ import { commandTable as otherShells } from "../commandGroups/othershells.js";
 import { commandTable as alls } from "../commandGroups/all.js";
 import { commandTable as webgroup } from "../commandGroups/webGroup.js";
 import { commandTable as internalCmd } from "../commands/internal.js";
-import { cd } from "../apis/commands/osApis/filesystem.js";
+import { cd } from "../apis/system/filesystem.js";
 import { textboxVisibility } from "../apis/terminal/textbox.js";
 import { printTextBox } from "../formatingSessionDependent.js";
 import { getExactStyle, stylesNames, terminalStylesProvide } from "../styles/common.js";
@@ -71,7 +71,9 @@ const commandTable = quickCmdWithAliases("terminal", {
         "* terminal lgrc/logsreceive <this|sessionName> normal/block/wait -> it changes the way of receiving logs",
         "   * normal -> normal way",
         "   * block -> block all logs",
-        "   * wait -> delay all lgos"
+        "   * wait -> delay all lgos",
+        "* terminal size [<this|sessionName>] [<width/height>]",
+        "   allows you to get dimensions of the terminal"
     ),
     hidden: false,
     changeable: false,
@@ -100,6 +102,30 @@ const commandTable = quickCmdWithAliases("terminal", {
 
         let apNoEx = false; let anNoEx = false;
         switch(String(args.args[0]).toLowerCase()){
+            case "size": {
+                const termApi = askForTerminalApi(nameOfAnother);
+                const type = args.argsWithoutArguments[2];
+
+                if(!termApi.valid){
+                    return expectedError(`It was not possible to get access to the terminal '${nameOfAnother}'`);
+                }
+
+                const strm = termApi.session.out;
+
+                if(type !== undefined){
+                    if(type === "width"){
+                        return strm.rows;
+                    }
+                    else if(type === "height"){
+                        return strm.columns;
+                    }
+                    else return expectedError("Invalid type: " + type);
+                }
+
+                return {width: strm.rows, height: strm.columns};
+
+
+            }
             case "logsreceive":
             case "lgrc":
                 {
@@ -388,7 +414,7 @@ const commandTable = quickCmdWithAliases("terminal", {
                     }
                 }
 
-                terminalApi.create(nameOfAnother, {
+                await terminalApi.create(nameOfAnother, {
                     config: {
                         commandTable: tb,
                         styles
