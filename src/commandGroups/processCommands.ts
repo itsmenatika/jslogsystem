@@ -10,6 +10,7 @@ import { commandTable as moduls} from "../commands/module.js";
 
 import { cmdTableToCommandCompounts } from "../tools/commandCreatorTools.js";
 import { commandCollection } from "../tools/commandCollection.js";
+import { copyFromOneRegistryToAnother, newGlobalRegistry, registerInGlobalRegistryCmdTable } from "../apis/commands/commandRetrieverApi.js";
 
 const commandTable = {
     ...exitC,
@@ -26,5 +27,8 @@ const commandTable = {
 const compounds = cmdTableToCommandCompounts(commandTable);
 
 const collection = new commandCollection(commandTable);
+
+newGlobalRegistry("processCommands");
+registerInGlobalRegistryCmdTable(commandTable, "processCommands");
 
 export {commandTable, compounds, collection}

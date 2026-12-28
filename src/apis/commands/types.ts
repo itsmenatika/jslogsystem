@@ -98,6 +98,12 @@ function isCommandAlias(command: commandData): command is commandAlias{
 
 type cmdTable = Record<string, unifiedCommandTypes>;
 
+interface commandCompound{
+    name: string,
+    data: unifiedCommandTypes
+}
+
+
 
 // interface commandCompound{
 //     name: string,
@@ -108,4 +114,4 @@ type commandCompoundType = [string, unifiedCommandTypes];
 
 type commandCompoundTableType = commandCompoundType[];
 
-export {isCommandContext, commandContext, isCommandAlias, cmdTable, unifiedCommandTypes, commandDataRegular, commandData, commandDataAsync, commandAlias, blankCallback, cmdcallback, cmdCallbackAsync, cmdCallbackResponse, commandCompoundType, commandCompoundTableType}
+export {isCommandContext, commandCompound, commandContext, isCommandAlias, cmdTable, unifiedCommandTypes, commandDataRegular, commandData, commandDataAsync, commandAlias, blankCallback, cmdcallback, cmdCallbackAsync, cmdCallbackResponse, commandCompoundType, commandCompoundTableType}

@@ -7,7 +7,7 @@ import { consoleColors } from "../../texttools.js";
 enum specialTypes{
     null, // unkown
     redirection, // only return if it's for a redirection to another medium
-    unkownCmd, // that command doesnt exist
+    unknownCmd, // that command doesnt exist
     pipeExecutorHalt, // stop that pipe line
     explicitUndefined, // display undefined. Don't treat it as non result
     expectedError, // An error

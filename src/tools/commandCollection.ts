@@ -1,12 +1,7 @@
 import { InspectOptions, InspectOptionsStylized, inspect } from "util";
-import { cmdcallback, cmdTable, unifiedCommandTypes } from "../apis/commands/types.js";
+import { cmdcallback, cmdTable, commandCompound, unifiedCommandTypes } from "../apis/commands/types.js";
 import { ansiEscape, consoleColors } from "../texttools.js";
 import { logSystemError } from "../ultrabasic.js";
-
-interface commandCompound{
-    name: string,
-    data: unifiedCommandTypes
-}
 
 
 interface commandCollectionOptions{

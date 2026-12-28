@@ -10,6 +10,7 @@ import { commandTable as random } from "../commands/random.js";
 import { commandTable as randomfloat } from "../commands/randomfloat.js";
 import { commandCollection } from "../tools/commandCollection.js";
 import { cmdTableToCommandCompounts } from "../tools/commandCreatorTools.js";
+import { newGlobalRegistry, registerInGlobalRegistryCmdTable } from "../apis/commands/commandRetrieverApi.js";
 
 const commandTable = {
     ...echo,
@@ -27,5 +28,8 @@ const commandTable = {
 const compounds = cmdTableToCommandCompounts(commandTable);
 
 const collection = new commandCollection(commandTable);
+
+newGlobalRegistry("streams");
+registerInGlobalRegistryCmdTable(commandTable, "streams");
 
 export {commandTable, compounds, collection}

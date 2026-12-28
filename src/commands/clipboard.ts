@@ -28,6 +28,7 @@ const commandTable = quickCmdWithAliases("clipboard", {
         const args: any[] = removeInternalArguments(preArgs);
         const isEnd: boolean = isEndingCommand(preArgs, this);
         const man = askForClipboardManager(this);
+        
 
         if(!man.valid){
             return expectedError("There was a problem with acquiring clipboard manager");

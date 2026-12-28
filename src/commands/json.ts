@@ -6,7 +6,7 @@ const commandTable = quickCmdWithAliases("json", {
     usageinfo: "json [<-c/-p>] [<...data>]",
     desc: "parses or creates json objects",
     longdesc: multiLineConstructor(
-        "fetches data from the web",
+        "parses or creates json objects",
         "",
         "arguments:",
         "",

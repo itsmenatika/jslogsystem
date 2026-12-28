@@ -16,6 +16,7 @@ import { commandTable as isRedacted } from "../commands/isredacted.js";
 import { commandTable as grep } from "../commands/grep.js";
 import { cmdTableToCommandCompounts } from "../tools/commandCreatorTools.js";
 import { commandCollection } from "../tools/commandCollection.js";
+import { copyFromOneRegistryToAnother, newGlobalRegistry, registerInGlobalRegistryCmdTable } from "../apis/commands/commandRetrieverApi.js";
 
 const commandTable = {
     ...args,
@@ -39,5 +40,8 @@ const commandTable = {
 const compounds = cmdTableToCommandCompounts(commandTable);
 
 const collection = new commandCollection(commandTable);
+
+newGlobalRegistry("pipeGroup");
+registerInGlobalRegistryCmdTable(commandTable, "pipeGroup");
 
 export {commandTable, compounds, collection}

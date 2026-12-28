@@ -2,6 +2,28 @@
 
 ## 1.3X
 
+### 1.3.7
+
+api changes:
+  * command compund type has been moved to an api command/types out of the tool commandCollection
+
+api added:
+  * command global retrieve: commands/globalRetrieve
+
+
+command added:
+  * commandregistry -> manage global registry of commands
+  * back -> allows you to go back to the main session (a safer alternative to terminal switch) (can be blocked with terminal blockback)
+
+
+bugfixes:
+  * json command now properly displays its docs
+  * cursor diplay code and color reset code are now properly sent after crashing or exiting. The bug mostly occured on linux
+  * unknown command special type return spelling mistake
+
+code:
+  * code got more beatifued and simplified
+
 ### 1.3.6
 
 tools:

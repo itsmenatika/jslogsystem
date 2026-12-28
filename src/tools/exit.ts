@@ -2,6 +2,8 @@ import { readFileSync } from "fs";
 import { textboxVisibility } from "../apis/allApis.js";
 import { crash, logNode } from "../log.js";
 import { getTerminal, getTerminalOPJ, getTerminalOPJTYPE, terminalSessionObjSaved } from "../programdata.js";
+import { screenWrite } from "../out.js";
+import { consoleColors, showCursorCODE } from "../texttools.js";
 
 /**
  * crash the program (not only the message like newConsole.crash())
@@ -19,6 +21,8 @@ function actualCrash(
 
     crash(message, who, terminalData).then(() => {
         textboxVisibility(false, terminalData);
+        screenWrite(showCursorCODE, terminalData);
+        screenWrite(consoleColors.Reset, terminalData);
         if(terminalData.procLinked){
             terminalData.procLinked.exit(exitCode);
         }

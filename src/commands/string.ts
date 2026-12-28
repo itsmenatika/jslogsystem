@@ -116,6 +116,7 @@ function isTextDecoderInput(x: any): boolean {
   );
 }
 
+
 const compounds = cmdTableToCommandCompounts(commandTable)
 
 export {commandTable, compounds};

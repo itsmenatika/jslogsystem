@@ -19,8 +19,10 @@ import { commandTable as title } from "../commands/title.js";
 import { commandTable as ascmd } from "../commands/ascmd.js";
 import { commandTable as log } from "../commands/log.js";
 import { commandTable as styles } from "../commands/styles.js";
+import { commandTable as commandregistry } from "../commands/commandregistry.js";
 import { cmdTableToCommandCompounts } from "../tools/commandCreatorTools.js";
 import { commandCollection } from "../tools/commandCollection.js";
+import { newGlobalRegistry, registerInGlobalRegistryCmdTable } from "../apis/commands/commandRetrieverApi.js";
 
 
 const commandTable = {
@@ -44,11 +46,15 @@ const commandTable = {
     ...title,
     ...ascmd,
     ...log,
-    ...styles
+    ...styles,
+    ...commandregistry
 };
 
 const compounds = cmdTableToCommandCompounts(commandTable);
 
 const collection = new commandCollection(commandTable);
+
+newGlobalRegistry("thatShell");
+registerInGlobalRegistryCmdTable(commandTable, "thatShell");
 
 export {commandTable, compounds, collection}

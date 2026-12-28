@@ -8,6 +8,7 @@ import { commandTable as touch} from "../commands/touch.js";
 import { commandTable as move} from "../commands/move.js";
 import { cmdTableToCommandCompounts } from "../tools/commandCreatorTools.js";
 import { commandCollection } from "../tools/commandCollection.js";
+import { copyFromOneRegistryToAnother, newGlobalRegistry, registerInGlobalRegistryCmdTable } from "../apis/commands/commandRetrieverApi.js";
 
 const commandTable = {
     ...cdC,
@@ -23,5 +24,8 @@ const commandTable = {
 const compounds = cmdTableToCommandCompounts(commandTable);
 
 const collection = new commandCollection(commandTable);
+
+newGlobalRegistry("filesystem");
+registerInGlobalRegistryCmdTable(commandTable, "filesystem");
 
 export {commandTable, compounds, collection}

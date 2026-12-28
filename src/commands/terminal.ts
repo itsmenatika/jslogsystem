@@ -27,6 +27,8 @@ import { getExactStyle, stylesNames, terminalStylesProvide } from "../styles/com
 import path, { join } from "path";
 import { terminalTitleSetIfinIsStdin } from "../apis/allApis.js";
 import { logsReceiveType } from "../config.js";
+import { getRegistryCmdTable, isGlobalRegistry } from "../apis/commands/commandRetrieverApi.js";
+import { flag, setFlag } from "../apis/terminal/flag.js";
 
 const commandTable = quickCmdWithAliases("terminal", {
     usageinfo: "terminal [<name|uptime|history|cmdhis|inspect|list|switch|fork|exists|new|remove|exec|write|styleName|sn|lgrc|logsreceive>] <...args>",
@@ -62,6 +64,7 @@ const commandTable = quickCmdWithAliases("terminal", {
         "   ** -i -> internal commands (this is not a group) (internal)",
         "   IT's RECOMENDED TO HAVE -r, -T or -a. You won't be able to to go back from that session otherwise!",
         "   ** --style STYLENAME -> links a registered style to a new terminal",
+        "   ** --registry registryname -> use that global registry to construct commands",
         "* terminal remove <sessionName> -> it will remove a terminal",
         "   ** NOTE: it's impossible to remove main and the session from which was that command executed",
         "* terminal inspect [<sessionName>] -> it will return the everything that the session currently stores (IT MAY BE REMOVED IN THE FUTURE! IT SHOULD BE ONLY USED FOR TESTING!)",
@@ -73,7 +76,11 @@ const commandTable = quickCmdWithAliases("terminal", {
         "   * block -> block all logs",
         "   * wait -> delay all lgos",
         "* terminal size [<this|sessionName>] [<width/height>]",
-        "   allows you to get dimensions of the terminal"
+        "   allows you to get dimensions of the terminal",
+        "* terminal dontgoback [<false|true>]",
+        "   allows to block the usage of 'back' command",
+        "   if set in the main session, all back commands will be blocked",
+        "   if set in another session, only back commands from that session will be blocked"
     ),
     hidden: false,
     changeable: false,
@@ -392,6 +399,16 @@ const commandTable = quickCmdWithAliases("terminal", {
                     Object.assign(tb, internalCmd);
                 }
 
+                const registryName = args.argsWithDoubleDash['registry'];
+
+                if(registryName){
+                    if(!isGlobalRegistry(registryName)){
+                        return expectedError("Registry " + registryName + " doesnt exist");
+                    }
+
+                    Object.assign(tb, getRegistryCmdTable(registryName));
+                }
+
 
     
                 let styles: undefined | terminalStylesProvide = undefined;
@@ -512,6 +529,31 @@ const commandTable = quickCmdWithAliases("terminal", {
                 const api = askForTerminalApi(nameOfAnother);
 
                 return api.config.styles.styleIdentity;
+
+            case "dontgoback":
+            case "blockgoingback": {
+                if(args.length < 2){
+                    return flag("dontgoback", nameOfAnother);
+                }       
+                
+                const newval: any = args.argsWithoutArguments[1];
+
+                if(newval == true || (
+                    typeof newval === "string" && newval.toLowerCase() === "true"
+                )){
+                    setFlag("dontgoback", true, nameOfAnother);
+                    return true;
+                }
+                else if(newval == false || (
+                    typeof newval === "string" && newval.toLowerCase() === "false"
+                )){
+                    setFlag("dontgoback", undefined, nameOfAnother);
+                    return true;
+                }
+
+                return expectedError("UNKNOWN ARG: " + newval);
+
+            }
 
             default:
                 return expectedError("UNKNOWN ARG: " + args.args[0]);
