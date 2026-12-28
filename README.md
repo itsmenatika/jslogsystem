@@ -11,7 +11,7 @@
 
 
 > [!NOTE]
-> For migrating from 1.2.7 check THERE
+> For migrating from 1.2.7 check [THERE](docs/migratefrom127.md)
 
 **What is it?**
 
@@ -122,7 +122,7 @@ CLEAN SIGNS
 ![CLASSIC STYLE](docs/classicStyle.png)
 CLASSIC
 
-remember that names are written in the lowercase in jslogsystem
+remember that names are written in lowercase in jslogsystem
 
 ### how to add them?
 
