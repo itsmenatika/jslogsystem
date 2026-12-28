@@ -97,11 +97,17 @@ function consoleUltraRawWrite(
         return;
     }
 
-    if (fileToWrite) {
+    // NOTE: it seems that you've missed one edge case, when an argument is a string (to a-coustic)
+
+    // true = WRITE THE SAME THING TO THE FILE
+    if (fileToWrite === true) {
         fileStream.write(textToWrite)
-    } else {
+    // if it's a string, then write that string
+    }
+    else if(typeof fileToWrite === "string"){
         fileStream.write(fileToWrite);
     }
+    // if it's false, then do nothing
 
 
     // if(fileToWrite === true && fileStream){
