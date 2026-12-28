@@ -116,10 +116,12 @@ const commandTable = quickCmdWithAliases("terminal", {
                     if(type === "width"){
                         return strm.rows;
                     }
-                    else if(type === "height"){
+
+                    if(type === "height"){
                         return strm.columns;
                     }
-                    else return expectedError("Invalid type: " + type);
+
+                    return expectedError("Invalid type: " + type);
                 }
 
                 return {width: strm.rows, height: strm.columns};
@@ -428,8 +430,9 @@ const commandTable = quickCmdWithAliases("terminal", {
                 
             case "is":
             case "exists": {
-                if(getTerminal(nameOfAnother)) return true;
-                else return false;
+                if(getTerminal(nameOfAnother))
+                    return true;
+                return false;
             }
 
             case "rem":

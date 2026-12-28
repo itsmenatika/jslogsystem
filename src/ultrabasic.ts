@@ -287,31 +287,42 @@ class streamWrapper<T extends (
         let toWrt: string = "";
 
         if(buffer !== this.#buffer){
-            if(buffer){
-                if(this.stream && "write" in this.stream) toWrt += alternateBufferCODEExit;
-            }
-            else{
-                if(this.stream && "write" in this.stream) toWrt += alternateBufferCODE;
+            const isWriteInStream = this.stream && "write" in this.stream;
+
+            if (isWriteInStream) {
+                if (buffer) {
+                    toWrt += alternateBufferCODEExit;
+                } else {
+                    toWrt += alternateBufferCODE;
+                }
             }
         }
 
-
-            if (Buffer.isBuffer(chunk)) {
-                toWrt += chunk.toString(
-                    // @ts-expect-error
-                    encoding && encoding !== "buffer" ? encoding : "utf8"
-                );
-            } else {
-                toWrt += String(chunk);
-            }
+        if (Buffer.isBuffer(chunk)) {
+            toWrt += chunk.toString(
+                // @ts-expect-error
+                encoding && encoding !== "buffer" ? encoding : "utf8"
+            );
+        } else {
+            toWrt += String(chunk);
+        }
 
         if(buffer !== this.#buffer){
-            if(buffer){
-                if(this.stream  && "write" in this.stream) toWrt += alternateBufferCODE;
+            const isWriteInStream = this.stream && "write" in this.stream;
+
+            if (isWriteInStream) {
+                if (buffer) {
+                    toWrt += alternateBufferCODE;
+                } else {
+                    toWrt += alternateBufferCODEExit;
+                }
             }
-            else{
-                if(this.stream  && "write" in this.stream) toWrt += alternateBufferCODEExit;
-            }
+            // if(buffer){
+            //     if(this.stream  && "write" in this.stream) toWrt += alternateBufferCODE;
+            // }
+            // else{
+            //     if(this.stream  && "write" in this.stream) toWrt += alternateBufferCODEExit;
+            // }
         }
 
         this.writeToHistory(chunk, buffer);
@@ -325,8 +336,9 @@ class streamWrapper<T extends (
                 callback();
             }
 
+        } else if(callback) {
+            callback();
         }
-        else if(callback) callback();
     }
 
     rewrite(
@@ -344,9 +356,13 @@ class streamWrapper<T extends (
         //     (this.stream as Writable).write(chunk);
         // }
 
-        for(let i = 0; i < this.#history.length; i++){
-            (this.stream as Writable).write(this.#history[i]);
+        for (let chunk of this.#history) {
+            (this.stream as Writable).write(chunk);
         }
+
+        // for(let i = 0; i < this.#history.length; i++){
+        //     (this.stream as Writable).write(this.#history[i]);
+        // }
 
         if(clean){
             this.clearHistory(this.#buffer);
@@ -354,8 +370,6 @@ class streamWrapper<T extends (
     }
 
     getHistory(asCopy: boolean = false, bufferType: boolean = this.#buffer): Readonly<any[]>{
-
-
         if(asCopy){
             return bufferType ? [...this.#historyAlt] : [...this.#history];
         }
@@ -435,16 +449,15 @@ class streamWrapper<T extends (
         this: streamWrapper<Writable | allRoutes>,
         event: W, listener: (...args: eventArgsMap[W]) => void
     ): void{
-        if(this.stream){
-            this.stream?.removeListener(event, listener);
-
-            this.listenersSaved = this.listenersSaved.filter((obj) => {
-                if(obj[0] !== event || obj[1] !== listener){
-                    return true;
-                }
-                return false;
-            })
+        if(!this.stream){
+            return;
         }
+
+        this.stream.removeListener(event, listener);
+
+        this.listenersSaved = this.listenersSaved.filter((obj) => {
+            return obj[0] !== event || obj[1] !== listener;
+        })
     }
 
     // @ts-expect-error

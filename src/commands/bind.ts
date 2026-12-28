@@ -117,9 +117,8 @@ const commandTable = quickCmdWithAliases("bind", {
         if(args.isEnding){
             return d.getWhole();
         }
-        else{
-            return d.toRawString();
-        }
+        
+        return d.toRawString();
         // d.useConsoleWrite(undefined, false, this.terminalName);
         // return onlyToRedirect(d.toRawString());
     }

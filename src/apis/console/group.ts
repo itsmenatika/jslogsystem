@@ -65,9 +65,12 @@ function logGroupEnd(info: logSettings = {return: "group"}): string | [string, s
     let reconstructedString = reconstructLogGroup(d);
 
     // return according to the type
-    if(!info.return || info.return == "logstring") return reconstructedString;
-    else if(info.return == "group") return groupRemoved;
-    else return [reconstructedString, groupRemoved];
+    if(!info.return || info.return == "logstring")
+        return reconstructedString;
+    if(info.return == "group")
+        return groupRemoved;
+
+    return [reconstructedString, groupRemoved];
 }
 
 /**

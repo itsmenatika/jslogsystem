@@ -84,9 +84,8 @@ const commandTable = quickCmdWithAliases("cat", {
             let lineNumber: number = 1;
             // create data
             for(const one of args.slice(1)){
-                if(!one) continue;
-                if(typeof one !== "string") continue;
-
+                if(!one || typeof one !== "string")
+                    continue;
 
                 switch(one){
                     case "-n": {
@@ -143,8 +142,10 @@ const commandTable = quickCmdWithAliases("cat", {
             }
 
 
-            if(asArray) return data;
-            else return data.join("");
+            if(asArray)
+                return data;
+            
+            return data.join("");
         }               
 }, ["concatenate", "readfiles", "readfile", "rdfl"]);
 

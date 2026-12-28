@@ -118,24 +118,34 @@ interface rmOptions{
 async function removeTerminalQuick(name: string, removeOptions: rmOptions = {}): Promise<boolean> {
     const obj = getTerminal(name);
 
-    if(!obj){
-        if(removeOptions.errorIfDoesntExist !== false){
-            throw new logSystemError(`Terminal named '${name}' doesn't exist`);
-        }
+    if (obj) {
+        return removeTerminal(name, removeOptions.errorIfDoesntExist);
+    }
 
+    if (removeOptions.errorIfDoesntExist === true) {
         return false;
     }
 
-    // if(obj.flags['stf']){
-    //     console.log(obj.config.$cache$latestLogTempPath);
-    //     const data = await readFile(obj.config.$cache$latestLogTempPath);
-    //     const dataNum = Number(data);
+    throw new logSystemError(`Terminal named '${name}' doesn't exist`);
 
+    // if(!obj){
+    //     if(removeOptions.errorIfDoesntExist !== false){
+    //         throw new logSystemError(`Terminal named '${name}' doesn't exist`);
+    //     }
 
-    //     obj.config.saveTheLatest(new Date(dataNum), obj.config.$cache$latestLogPath, obj.config);
+    //     return false;
     // }
 
-    return removeTerminal(name, removeOptions.errorIfDoesntExist);
+    // // if(obj.flags['stf']){
+    // //     console.log(obj.config.$cache$latestLogTempPath);
+    // //     const data = await readFile(obj.config.$cache$latestLogTempPath);
+    // //     const dataNum = Number(data);
+
+
+    // //     obj.config.saveTheLatest(new Date(dataNum), obj.config.$cache$latestLogPath, obj.config);
+    // // }
+
+    // return removeTerminal(name, removeOptions.errorIfDoesntExist);
 }
 
 /**

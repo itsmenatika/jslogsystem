@@ -302,7 +302,7 @@ class commandCollection{
     }
 
     registerCommand(name: string, data: unifiedCommandTypes, edit: boolean = false, ignoreError: boolean = false): commandCollection{
-            if(this.#options.readonly){
+        if(this.#options.readonly){
             throw new commandCollectionError("That command collection is readonly!");
         }
         

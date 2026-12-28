@@ -34,9 +34,19 @@ function getCurrentVersionOfLogSystem(as: "number" | "string" = "string", sessio
 
     const v = s.config.logSystemVersion ? s.config.logSystemVersion : logSystemVer;
 
-    if(as === "string") return String(v);
-    else if(as === "number") return Number(v);
-    else return -1;
+    if (as === "string") {
+        return String(v);
+    }
+
+    if (as === "number") {
+        return Number(v);
+    }
+    
+    return -1;
+
+    // if(as === "string") return String(v);
+    // else if(as === "number") return Number(v);
+    // else return -1;
 }
 
 // let viewTextBox: boolean = config.viewTextBox; // whether text box is visible
@@ -404,10 +414,14 @@ function createNewTerminalData(
     // if(!data.out) data.out = new pseudoStreamWriteAble();
     // @ts-ignore
     // if(!data.in) data.in = new pseudoStreamWriteAble();
-    if(!data.in){
-        if(procToUse){
-            data.in = new streamWrapper(procToUse.stdin);
-        }
+
+    // if(!data.in){
+    //     if(procToUse){
+    //         data.in = new streamWrapper(procToUse.stdin);
+    //     }
+    // }
+    if (!data.in && procToUse) {
+        data.in = new streamWrapper(procToUse.stdin);
     }
   
     // create data
@@ -469,7 +483,7 @@ function createNewTerminalData(
 
         [Symbol.toStringTag](){
             return this.sessionName;
-        },
+        }, // Is `depth` even used for some reason? xd
         [inspect.custom](depth: number, options: InspectOptions, inspect: (value: any, opts?: InspectOptionsStylized) => string){
             if(options.colors){
                 return `${consoleColors.FgGray}terminalSession${consoleColors.Reset}(${consoleColors.FgCyan}${name}${consoleColors.Reset})`;
@@ -552,6 +566,26 @@ function terminalWithThatNameExists(name: string): boolean{
 type getTerminalOPJTYPE = string | terminalSession | commandContext | terminalApi;
 
 /**
+ * Checks if a specified field exists in `value` object-like type
+ * @param value Object-like type
+ * @param field Field
+ * @returns true if exists, otherwise false
+ */
+function isOwnStringField(value: any, field: string): boolean {
+    const key = field.trim();
+
+    if (key.length === 0) {
+        return false;
+    }
+
+    if (typeof value !== "object" || value === null) {
+        return false;
+    }
+
+    return Object.hasOwn(value, key) && typeof (value as Record<string, unknown>)[key] === "string";
+}
+
+/**
  * 
  * checks whether a value may qualify to be used in getTerminalOPJ()
  * 
@@ -561,23 +595,38 @@ type getTerminalOPJTYPE = string | terminalSession | commandContext | terminalAp
 function isGetTerminalOPJTYPE(val: any): val is getTerminalOPJTYPE{
     // console.log(typeof val);
 
-    if(typeof val === "string") return true;
-    if(typeof val === "object"){
-        if((
-            val.sessionName && typeof val.sessionName === "string"
-        ) || (
-            val.terminalName && typeof val.terminalName === "string"
-        ) || (
-            val._terminalSession && val._terminalSession.sessionName &&
-            typeof val._terminalSession.sessionName === "string"
-        )) return true;
+    // if(typeof val === "string") return true;
+    // if(typeof val === "object"){
+    //     if((
+    //         val.sessionName && typeof val.sessionName === "string"
+    //     ) || (
+    //         val.terminalName && typeof val.terminalName === "string"
+    //     ) || (
+    //         val._terminalSession && val._terminalSession.sessionName &&
+    //         typeof val._terminalSession.sessionName === "string"
+    //     )) return true;
 
-        const s = val.session;
-        if(!s) return false;
-        if(s.sessionName && typeof s.sessionName === "string") return true;
+    //     const s = val.session;
+    //     if(!s) return false;
+    //     if(s.sessionName && typeof s.sessionName === "string") return true;
+    // }
+    if (typeof val === "string") {
+        return true;
     }
 
-    return false;
+    if (typeof val !== "object") {
+        return false;
+    }
+
+    const isSessionNameStr = isOwnStringField(val, "sessionName");
+    const isTerminalNameStr = isOwnStringField(val, "terminalName");
+    const isTermSessionNameStr = isOwnStringField(val._terminalSession, "sessionName");
+
+    if (isSessionNameStr || isTerminalNameStr || isTermSessionNameStr) {
+        return true;
+    }
+
+    return val.session && isSessionNameStr;
 }
 
 /**
@@ -618,19 +667,31 @@ function getTerminalOPJ(d: getTerminalOPJTYPE): terminalSession{
  * @param causeError if it should cause error if there was no terminal. It defaults to true
  * @returns if it was successful
  */
-function removeTerminal(name: string, causeError: boolean = true): boolean{
-    if(!Object.hasOwn(terminalSessionObjSaved, name)){
-        if(causeError){
-            throw new logSystemError(`Terminal with the name '${name}' doesn't exist!`);
-        }
+function removeTerminal(name: string, causeError: boolean = true): boolean {
+    if (Object.hasOwn(terminalSessionObjSaved, name)) {
+        delete terminalSessionObjSaved[name];
 
-        return false;
+        return true;
     }
 
+    if (causeError) {
+        throw new logSystemError(`Terminal with the name '${name}' doesn't exist!`);
+    }
 
-    delete terminalSessionObjSaved[name];
+    return false;
 
-    return true;
+    // if(!Object.hasOwn(terminalSessionObjSaved, name)){
+    //     if(causeError){
+    //         throw new logSystemError(`Terminal with the name '${name}' doesn't exist!`);
+    //     }
+
+    //     return false;
+    // }
+
+
+    // delete terminalSessionObjSaved[name];
+
+    // return true;
 }
 
 // /**
@@ -719,7 +780,6 @@ class connectedToSpecificTerminal{
 
             if(!s || !s.sessionName || typeof s.sessionName !== "string"){
                 throw new logSystemError("There was an issue with getting a session info. It is an internal error and should not happen");
-                return;
             }
             
             this.#sessionName = s.sessionName;
@@ -737,8 +797,9 @@ class connectedToSpecificTerminal{
 
         const s = getTerminal(this.#sessionName);
 
-        if(!s) return false;
-        return true;
+        // if(!s) return false;
+        // return true;
+        return Boolean(s);
     }
 }
 

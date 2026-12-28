@@ -419,68 +419,67 @@ const commandTable = quickCmdWithAliases("simplesnake", {
             while(fulcon.stillExecuting){
                 await setTimeout(120);
                 if(!fulcon.stillExecuting) break;
-                if(gameLoop){
-                    for(const point of snake){
-                        screenWrite(cursorAbs(point.x, point.y) + " ", this.sessionName);
-                    }
-                    for(const point of fruits){
-                        screenWrite(cursorAbs(point.x, point.y) + " ", this.sessionName);
-                    }
-
-                    moveSnake();
-                    if(!gameLoop) continue;
-
-                    for(const fruit of fruits){
-                        if(fruit.x === snake[0].x && fruit.y === snake[0].y){
-                            snakeSize += 1;
-                            fruits = fruits.filter(
-                                (fruit) => !(fruit.x === snake[0].x && fruit.y === snake[0].y)
-                            );
-                            break;
-                        }
-                    }
-
-                    if(fruits.length === 0){
-                        generateFruit();
-                    }
-
-                    if(toNextFruit !== Infinity){
-                        const curTime = Date.now();
-                        if(toNextFruit < curTime){
-                            toNextFruit = fruits.length < maxApplesInt - 1 ? Math.floor(curTime + 100 + Math.random() * maxwaittime) : Infinity;
-                            generateFruit();
-                        }
-                    }
-                    else if(fruits.length < maxApplesInt){
-                         toNextFruit = Math.floor(Date.now() + 100 + Math.random() * maxwaittime);
-                    }
-
-
-                    if(!gameLoop) continue;
-
-                    for(const point of fruits){
-                            screenWrite(cursorAbs(point.x, point.y) + fruit, this.sessionName);
-                        }
-
-                    
-                    screenWrite(cursorAbs(snake[0].x, snake[0].y) + "@", this.sessionName);
-                    let s: string[] = [];
-                    for(let i = 1; i < snake.length; i++){
-                            s.push(
-                                cursorAbs(snake[i].x, snake[i].y) 
-                                + ((i > 5) ? consoleColors.Bright : "")
-                                + ( i > 15 ? consoleColors.FgGray : "") + ( i > 20 ? consoleColors.Dim : "") + 
-                                ( i > 25 ? consoleColors.Blink : "") + "*"
-                                + consoleColors.Reset
-                            ); 
-                    }
-                    screenWrite(s.join(""), this.sessionName);
-
-                    drawText();
+                if(!gameLoop){
+                    continue;
                 }
 
-               
+                for(const point of snake){
+                    screenWrite(cursorAbs(point.x, point.y) + " ", this.sessionName);
+                }
+                for(const point of fruits){
+                    screenWrite(cursorAbs(point.x, point.y) + " ", this.sessionName);
+                }
 
+                moveSnake();
+                if(!gameLoop) continue;
+
+                for(const fruit of fruits){
+                    if(fruit.x === snake[0].x && fruit.y === snake[0].y){
+                        snakeSize += 1;
+                        fruits = fruits.filter(
+                            (fruit) => !(fruit.x === snake[0].x && fruit.y === snake[0].y)
+                        );
+                        break;
+                    }
+                }
+
+                if(fruits.length === 0){
+                    generateFruit();
+                }
+
+                if(toNextFruit !== Infinity){
+                    const curTime = Date.now();
+                    if(toNextFruit < curTime){
+                        toNextFruit = fruits.length < maxApplesInt - 1 ? Math.floor(curTime + 100 + Math.random() * maxwaittime) : Infinity;
+                        generateFruit();
+                    }
+                }
+                else if(fruits.length < maxApplesInt){
+                        toNextFruit = Math.floor(Date.now() + 100 + Math.random() * maxwaittime);
+                }
+
+
+                if(!gameLoop) continue;
+
+                for(const point of fruits){
+                        screenWrite(cursorAbs(point.x, point.y) + fruit, this.sessionName);
+                    }
+
+                
+                screenWrite(cursorAbs(snake[0].x, snake[0].y) + "@", this.sessionName);
+                let s: string[] = [];
+                for(let i = 1; i < snake.length; i++){
+                        s.push(
+                            cursorAbs(snake[i].x, snake[i].y) 
+                            + ((i > 5) ? consoleColors.Bright : "")
+                            + ( i > 15 ? consoleColors.FgGray : "") + ( i > 20 ? consoleColors.Dim : "") + 
+                            ( i > 25 ? consoleColors.Blink : "") + "*"
+                            + consoleColors.Reset
+                        ); 
+                }
+                screenWrite(s.join(""), this.sessionName);
+
+                drawText();
             }
 
             

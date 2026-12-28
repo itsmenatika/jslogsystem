@@ -561,15 +561,25 @@ function savePreset(name: string, data: configData): configData{
 function getPreset(name: string, tolerateError: true): configData | undefined;
 function getPreset(name: string, tolerateError: false): configData;
 function getPreset(name: string, tolerateError: boolean = false): configData | undefined {
-    if(!(name in savedConfigPresets)){
-        if(!tolerateError){
-            throw new logSystemError("the preset " + name + " doesnt exist!");
-        }
-
-        return undefined;
+    if (name in savedConfigPresets) {
+        return savedConfigPresets[name];
     }
 
-    return savedConfigPresets[name];
+    if (!tolerateError) {
+        throw new logSystemError("the preset " + name + " doesn't exist!");
+    }
+
+    return undefined;
+
+    // if(!(name in savedConfigPresets)){
+    //     if(!tolerateError){
+    //         throw new logSystemError("the preset " + name + " doesnt exist!");
+    //     }
+
+    //     return undefined;
+    // }
+    //
+    // return savedConfigPresets[name];
 }
 
 // type configData = Required<configDataProvide>;

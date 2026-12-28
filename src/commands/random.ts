@@ -28,7 +28,8 @@ const commandTable = quickCmdWithAliases("random", {
 
             return Math.floor(Math.random() * (second - first + 1) + first);
         }
-        else if(args.length === 2){
+        
+        if(args.length === 2){
             const second = Number(args[1]);
 
             if(isNaN(second)){
@@ -39,11 +40,8 @@ const commandTable = quickCmdWithAliases("random", {
             return Math.floor(Math.random() * (second + 1));
 
         }
-        else{
-            return expectedError("correct usage: random <from> <to> or random <to>");
-        }
-
-
+        
+        return expectedError("correct usage: random <from> <to> or random <to>");
     }                
 }, ["rnd"])
 

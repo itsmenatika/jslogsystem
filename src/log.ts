@@ -148,13 +148,13 @@ class logNode{
         let parent: logNode | undefined | string = this as logNode; // get parent
 
         // loop till there's no more
-        while(true){
+        while(parent){
 
             // if no parent, then return
-            if(!parent){
-                // toReturn = "core" + "." + toReturn;
-                break;
-            }
+            // if(!parent){
+            //     // toReturn = "core" + "." + toReturn;
+            //     break;
+            // }
 
             // if parent is a string
             if(typeof parent === "string"){
@@ -320,7 +320,8 @@ async function assertConsole(
         await log(LogType.ERROR, message, who, terminal);
         return true;
     }
-    else return false;
+    
+    return false;
 }
 
 async function info(
@@ -401,11 +402,17 @@ async function timer(
 function debugState(newState?: boolean, terminal: getTerminalOPJTYPE = "main"): boolean{
     const ses = getTerminalOPJ(terminal);
 
-    if(newState === true){
-        ses.env.DEBUG = true;
-    }
-    else if(newState === false){
-        ses.env.DEBUG = false;
+    // if(newState === true){
+    //     ses.env.DEBUG = true;
+    // } elseif (newState === false) {
+    //     ses.env.DEBUG = false; // Idk what's the point of reassigning
+                                  // the value then deleting it, but alright.
+    //     delete ses.env.DEBUG;
+    // }
+
+    ses.env.DEBUG = Boolean(newState);
+
+    if (newState === false) {
         delete ses.env.DEBUG;
     }
 
@@ -470,8 +477,10 @@ async function debug(
 ){
     const ses = getTerminalOPJ(terminal);
 
+    if (!ses.env.DEBUG) {
+        return;
+    }
 
-    if(ses.env.DEBUG)
     await log(LogType.DEBUG, message, who, terminal);
 }
 
@@ -537,13 +546,15 @@ async function logsReceive(terminal: getTerminalOPJTYPE = "main", to?: logsRecei
 async function sendDelayedLogs(terminal: getTerminalOPJTYPE = "main"){
     const ses = getTerminalOPJ(terminal);
 
-    if(ses.logsDelayed.length !== 0){
-        for(const logData of ses.logsDelayed){
-            await log(logData.type, logData.message, logData.who, ses);
-        }
-
-        ses.logsDelayed.length = 0;
+    if (ses.logsDelayed.length === 0) {
+        return;
     }
+
+    for(const logData of ses.logsDelayed){
+        await log(logData.type, logData.message, logData.who, ses);
+    }
+
+    ses.logsDelayed.length = 0;
 }
 
 export {

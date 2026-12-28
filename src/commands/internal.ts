@@ -104,8 +104,6 @@ const commandTable = quickCmdWithAliases("internal", {
 
             case "exit":
                 exit(-1);
-                return;
-
             case "write":
                 consoleWrite(
                     args.args.slice(1).join(" "),
@@ -197,9 +195,6 @@ const commandTable = quickCmdWithAliases("internal", {
                 );
 
                 return "hej " + m + " !!";
-
-
-                break;
             }
             case "debuglogtest": {
                 debug("meow!");
@@ -223,17 +218,17 @@ const commandTable = quickCmdWithAliases("internal", {
 
                 });
 
-                const ns = createInterface({
-                    input: w.getNewListener_in_raw(),
-                    output: w.session.out.getStream()
-                });
+                // const ns = createInterface({
+                //     input: w.getNewListener_in_raw(),
+                //     output: w.session.out.getStream()
+                // });
 
-                const hu = ns.question("who are you: ");
+                // const hu = ns.question("who are you: ");
 
-                ns.close();
+                // ns.close();
 
-                return hu;
-                break;
+                // return hu;
+                // break;
             }
 
             case "asktest": {

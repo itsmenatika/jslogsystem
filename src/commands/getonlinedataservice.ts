@@ -75,12 +75,13 @@ const commandTable = quickCmdWithAliases("getonlinedataservice", {
         if(keysOfRet.length == 1){
             return toRet[keysOfRet[0]];
         }
-        else if(keysOfRet.length == 0){
+        
+        if(keysOfRet.length == 0){
             return res;
         }
-        else{
-            return toRet;
-        }
+        
+        return toRet;
+        
     }
 }, ["gods"])
 

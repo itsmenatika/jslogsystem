@@ -143,10 +143,10 @@ function terminalEnvVarRouteDelete(session: getTerminalOPJTYPE, route: string, d
         cur = cur[part];
     }
 
-    if(typeof cur[toTraverse[toTraverse.length - 1]] === "object"){
-        if(Object.hasOwn(cur[toTraverse[toTraverse.length - 1]], defaultSymbol)){
-            delete cur[toTraverse[toTraverse.length - 1]][defaultSymbol];
-        }
+    if(typeof cur[toTraverse[toTraverse.length - 1]] === "object" &&
+        Object.hasOwn(cur[toTraverse[toTraverse.length - 1]], defaultSymbol)
+    ){
+        delete cur[toTraverse[toTraverse.length - 1]][defaultSymbol];
     }
     else{
         delete cur[toTraverse[toTraverse.length - 1]];

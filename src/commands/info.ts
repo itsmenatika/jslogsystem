@@ -74,7 +74,7 @@ const commandTable = quickCmdWithAliases("info", {
             if(args.isEnding){
                 return builder.getWhole();
             }
-            else
+            
             return builder.toRawString();
 
         

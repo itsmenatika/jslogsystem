@@ -45,42 +45,42 @@ const commandTable = quickCmdWithAliases("remove", {
 
         const g = new multiDisplayer();
         for(const one of args.argsWithoutArguments){
-            if(typeof one === "string"){
-                let where: string = one;
-                try {
-                    where = cdDummy(this, one);
-                    if(perfile){
-                        const res = await askQuestion(this, `are you sure about deleting: '${getCwdToShowFromString(this, where)};? y/n  `);
+            if(typeof one !== "string"){
+                continue;
+            }
 
-                        if(!(["y", "yes", "ya"].includes(res.toLowerCase()))) continue;
-                    }
+            let where: string = one;
+            try {
+                where = cdDummy(this, one);
+                if(perfile){
+                    const res = await askQuestion(this, `are you sure about deleting: '${getCwdToShowFromString(this, where)};? y/n  `);
 
-                    await isAccessPossible(this, one);
-                    const stats = await stat(where);
-                    if (stats.isDirectory()) {
-                        if(!recursive){
-                            if(verbose || !force){
-                                g.push(getCwdToShowFromString(this, where));
-                                g.push(" WASN'T DELETED (it's directory)\n");   
-                                continue;                             
-                            }
-                        }
+                    if(!(["y", "yes", "ya"].includes(res.toLowerCase()))) continue;
+                }
 
-                        await rm(where, { recursive: recursive, force: force });
-                    } else {
-                        await unlink(where);
-                    }
-
-                    if(verbose){
+                await isAccessPossible(this, one);
+                const stats = await stat(where);
+                if (stats.isDirectory()) {
+                    if(!recursive && (verbose || !force)){
                         g.push(getCwdToShowFromString(this, where));
-                        g.push(" DELETED\n");
+                        g.push(" WASN'T DELETED (it's directory)\n");   
+                        continue;
                     }
-                } catch (error) {
-                    if(verbose || !force){
-                        g.push(getCwdToShowFromString(this, where));
-                        g.push(" WASN'T DELETED\n");    
-                        continue;              
-                    }
+
+                    await rm(where, { recursive: recursive, force: force });
+                } else {
+                    await unlink(where);
+                }
+
+                if(verbose){
+                    g.push(getCwdToShowFromString(this, where));
+                    g.push(" DELETED\n");
+                }
+            } catch (error) {
+                if(verbose || !force){
+                    g.push(getCwdToShowFromString(this, where));
+                    g.push(" WASN'T DELETED\n");    
+                    continue;              
                 }
             }
         }
