@@ -794,9 +794,8 @@ async function handleCommandInternal(
                 return await (cmdToUse.callback as cmdCallbackAsync).apply(thisObj, [parts]);
                 // return true;
             }
-            else{
-                return await (cmdToUse.callback as cmdcallback).apply(thisObj, [parts]);
-            }
+            
+            return await (cmdToUse.callback as cmdcallback).apply(thisObj, [parts]);
 
 
             // return commands[parts[0]].callback(parts);

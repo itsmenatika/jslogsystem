@@ -68,44 +68,83 @@ const commandTable = quickCmdWithAliases("version", {
             return toReturn;
         }
 
-        if(args.isEnding){
-            const d = new multiDisplayer();
-
-            d.push("logSystem ", consoleColors.FgYellow);
-            d.push("v" + verApi.string, consoleColors.FgRed);
-            d.push(" by ");
-            d.push("Naticzka", consoleColors.Blink);
-            d.push(` (${verApi.edition} EDITION) `);
-
-            if(verApi.isExperimental || verApi.branch !== "main"){
-                d.push("\n");
-
-                if(verApi.isExperimental){
-                    d.push("EXPERIMENTAL", combineColors(consoleColors.Blink, consoleColors.FgRed, consoleColors.Bright));
-                }
-
-                if(verApi.branch !== "main"){
-                    d.push(`${verApi.branch} branch`);
-                }
-            }
-
-            d.push("\n\n");
-            d.push("The description of that version:", consoleColors.Reverse);
-            d.push("\n");
-            d.push(verApi.user, consoleColors.FgRed);
-            d.push("\n");
-
-
-            // consoleWrite("logSystemVer: ", undefined, undefined, "", this);
-            // consoleWrite(this._terminalSession.logSystemVer, consoleColors.BgCyan, undefined, "", this);
-            // consoleWrite(" by naticzka", [consoleColors.FgMagenta, consoleColors.Blink], "", this);
-            // consoleWrite(config.getversionInfoData(), consoleColors.BgGray);
-            // return undefined;
-
-            return d.getWhole();
+        if (!args.isEnding) {
+            return onlyToRedirect(verApi.number);
         }
 
-        return onlyToRedirect(verApi.number);
+        const d = new multiDisplayer();
+
+        d.push("logSystem ", consoleColors.FgYellow);
+        d.push("v" + verApi.string, consoleColors.FgRed);
+        d.push(" by ");
+        d.push("Naticzka", consoleColors.Blink);
+        d.push(` (${verApi.edition} EDITION) `);
+
+        if(verApi.isExperimental || verApi.branch !== "main"){
+            d.push("\n");
+
+            if(verApi.isExperimental){
+                d.push("EXPERIMENTAL", combineColors(consoleColors.Blink, consoleColors.FgRed, consoleColors.Bright));
+            }
+
+            if(verApi.branch !== "main"){
+                d.push(`${verApi.branch} branch`);
+            }
+        }
+
+        d.push("\n\n");
+        d.push("The description of that version:", consoleColors.Reverse);
+        d.push("\n");
+        d.push(verApi.user, consoleColors.FgRed);
+        d.push("\n");
+
+
+        // consoleWrite("logSystemVer: ", undefined, undefined, "", this);
+        // consoleWrite(this._terminalSession.logSystemVer, consoleColors.BgCyan, undefined, "", this);
+        // consoleWrite(" by naticzka", [consoleColors.FgMagenta, consoleColors.Blink], "", this);
+        // consoleWrite(config.getversionInfoData(), consoleColors.BgGray);
+        // return undefined;
+
+        return d.getWhole();
+
+        // if(args.isEnding){
+        //     const d = new multiDisplayer();
+
+        //     d.push("logSystem ", consoleColors.FgYellow);
+        //     d.push("v" + verApi.string, consoleColors.FgRed);
+        //     d.push(" by ");
+        //     d.push("Naticzka", consoleColors.Blink);
+        //     d.push(` (${verApi.edition} EDITION) `);
+
+        //     if(verApi.isExperimental || verApi.branch !== "main"){
+        //         d.push("\n");
+
+        //         if(verApi.isExperimental){
+        //             d.push("EXPERIMENTAL", combineColors(consoleColors.Blink, consoleColors.FgRed, consoleColors.Bright));
+        //         }
+
+        //         if(verApi.branch !== "main"){
+        //             d.push(`${verApi.branch} branch`);
+        //         }
+        //     }
+
+        //     d.push("\n\n");
+        //     d.push("The description of that version:", consoleColors.Reverse);
+        //     d.push("\n");
+        //     d.push(verApi.user, consoleColors.FgRed);
+        //     d.push("\n");
+
+
+        //     // consoleWrite("logSystemVer: ", undefined, undefined, "", this);
+        //     // consoleWrite(this._terminalSession.logSystemVer, consoleColors.BgCyan, undefined, "", this);
+        //     // consoleWrite(" by naticzka", [consoleColors.FgMagenta, consoleColors.Blink], "", this);
+        //     // consoleWrite(config.getversionInfoData(), consoleColors.BgGray);
+        //     // return undefined;
+
+        //     return d.getWhole();
+        // }
+
+        // return onlyToRedirect(verApi.number);
         // }
     }                
 }, ["ver", "v"])

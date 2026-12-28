@@ -10,22 +10,41 @@ import { pos2D } from "../../apis/terminal/screenBuffer.js";
 
 
 async function tryToClose(data: fullNicroData){
-    if(data.edited){
-        if(data.dontconfirm){
-            await tryToSave(data, true);
-            data.fulcon.end();
-            return;
-        }
+    if (!data.edited) {
+        data.fulcon.end();
 
-        data.state = "leaveUnsavedQuestion";
-        writeQuestion(data, "leave without saving (y: exit, n: save, escape: cancel)? ");
-        // db.rectangle({x: 0, y: db.size.height - 3}, {x: db.size.width - 1, y: db.size.height - 3}, {background: "white", foreground: "black"}, " ");
-        // db.write({x: 0, y: db.size.height - 3}, "leave without saving (y/n)? ", {background: "white", foreground: "black"});
         return;
     }
 
-    data.fulcon.end();
+    if (data.dontconfirm) {
+        await tryToSave(data, true);
+
+        data.fulcon.end();
+
+        return
+    }
+
+    data.state = "leaveUnsavedQuestion";
+
+    writeQuestion(data, "leave without saving (y: exit, n: save, escape: cancel)? ");
+
     return;
+    // if(data.edited){
+    //     if(data.dontconfirm){
+    //         await tryToSave(data, true);
+    //         data.fulcon.end();
+    //         return;
+    //     }
+
+    //     data.state = "leaveUnsavedQuestion";
+    //     writeQuestion(data, "leave without saving (y: exit, n: save, escape: cancel)? ");
+    //     // db.rectangle({x: 0, y: db.size.height - 3}, {x: db.size.width - 1, y: db.size.height - 3}, {background: "white", foreground: "black"}, " ");
+    //     // db.write({x: 0, y: db.size.height - 3}, "leave without saving (y/n)? ", {background: "white", foreground: "black"});
+    //     return;
+    // }
+
+    // data.fulcon.end();
+    // return;
 }
 
 async function tryToSave(data: fullNicroData, immediatelyClose: boolean = false, forcedSave: boolean = false){

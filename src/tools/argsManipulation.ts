@@ -193,66 +193,118 @@ function smartArgs(
     for(let i = 0; i < argsWithoutOne.length; i++){
         const arg = argsWithoutOne[i];
 
-        // if it is a string type
-        if(typeof arg === "string"){
-            // whether it is a special sign
-            if(arg === "--"){
-                noArgumentsPassThisPoint = true;
-                continue;
-            }
-
-            // if there was no arguments pass that point
-            if(noArgumentsPassThisPoint){
-                argsWithoutDash.push(arg);
-                argsFiltered.push(arg);
-                argsWithoutArguments.push(arg);
-                continue;
-            }
-
-            // if it is a internal argument
-            if(internalArgsList.includes(arg)){
-                // add to internal ones
-                internalArgs.push(arg);
-    
-                // change isEnding if it was -§
-                if(arg === "-§") isEnding ||= true;
-            }
-            else{
-                // add to filtered ones without special arguments
-                argsFiltered.push(arg);
-            }
-            
-            // dashed arguments
-            if(arg.length > 0 && arg[0] === "-"){
-                // double dashed
-                if(arg.length > 1 && arg[1] === "-"){
-                    const name: string = arg.slice(2);
-
-                    let value: any = void 0;
-                    if( i + 1 < argsWithoutOne.length){
-                        value = argsWithoutOne[++i];
-                    }
-                    
-                    argsWithDoubleDash[name] = value;
-
-
-                    continue;
-                }
-
-                // single dashed
-                argsWithDash.push(arg.slice(1));
-            }
-            // if it was not a dashed argument
-            else{
-                argsWithoutDash.push(arg);
-                argsWithoutArguments.push(arg);
-            }
-        }
-        // if it was something different from string
-        else{
+        if (typeof arg !== "string") {
             argsFiltered.push(arg);
             argsWithoutArguments.push(arg);
+
+            continue;
         }
+
+        if (arg === "--") {
+            noArgumentsPassThisPoint = true;
+            continue;
+        }
+
+        if (noArgumentsPassThisPoint) {
+            argsWithoutDash.push(arg);
+            argsFiltered.push(arg);
+            argsWithoutArguments.push(arg);
+            continue;
+        }
+
+        if (internalArgsList.includes(arg)) {
+            internalArgs.push(arg);
+
+            if (arg === "-§") {
+                isEnding ||= true;
+            }
+        } else {
+            argsFiltered.push(arg);
+        }
+
+        if (arg.length > 0 && arg[0] === "-") {
+            if (arg.length > 1 && arg[1] === "-") {
+                const name: string = arg.slice(2);
+
+                let value: any = void 0;
+
+                if (i + 1 < argsWithoutOne.length) {
+                    value = argsWithoutOne[++i];
+                }
+
+                argsWithDoubleDash[name] = value;
+
+                continue;
+            }
+
+            argsWithDash.push(arg.slice(1));
+
+            continue;
+        }
+
+        argsWithoutDash.push(arg);
+        argsWithoutArguments.push(arg);
+            
+        // if it is a string type
+        // if(typeof arg === "string"){
+        //     // whether it is a special sign
+        //     if(arg === "--"){
+        //         noArgumentsPassThisPoint = true;
+        //         continue;
+        //     }
+
+        //     // if there was no arguments pass that point
+        //     if(noArgumentsPassThisPoint){
+        //         argsWithoutDash.push(arg);
+        //         argsFiltered.push(arg);
+        //         argsWithoutArguments.push(arg);
+        //         continue;
+        //     }
+
+        //     // if it is a internal argument
+        //     if(internalArgsList.includes(arg)){
+        //         // add to internal ones
+        //         internalArgs.push(arg);
+    
+        //         // change isEnding if it was -§
+        //         if(arg === "-§") isEnding ||= true;
+        //     }
+        //     else{
+        //         // add to filtered ones without special arguments
+        //         argsFiltered.push(arg);
+        //     }
+            
+        //     // dashed arguments
+        //     if(arg.length > 0 && arg[0] === "-"){
+        //         // double dashed
+        //         if(arg.length > 1 && arg[1] === "-"){
+        //             const name: string = arg.slice(2);
+
+        //             let value: any = void 0;
+        //             if( i + 1 < argsWithoutOne.length){
+        //                 value = argsWithoutOne[++i];
+        //             }
+                    
+        //             argsWithDoubleDash[name] = value;
+
+
+        //             continue;
+        //         }
+
+        //         // single dashed
+        //         argsWithDash.push(arg.slice(1));
+        //     }
+        //     // if it was not a dashed argument
+        //     else{
+        //         argsWithoutDash.push(arg);
+        //         argsWithoutArguments.push(arg);
+        //     }
+        // }
+        // // if it was something different from string
+        // else{
+        //     argsFiltered.push(arg);
+        //     argsWithoutArguments.push(arg);
+        // }
 
 
 
@@ -301,9 +353,7 @@ function smartArgs(
                     if(i < argsFiltered.length){
                         return {value: argsFiltered[i++], done: false}
                     }
-                    else{
-                        return {done: true}
-                    }
+                    return {done: true}
                 }
             }
         },

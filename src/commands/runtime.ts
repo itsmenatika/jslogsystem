@@ -26,19 +26,22 @@ function engineData(): engineData{
             javascriptEngineVersion: vrs.v8
         }
     }
-    else if (process.versions.chakracore){
+    
+    if (process.versions.chakracore){
         return {
             javascriptEngine: "chakracore",
             javascriptEngineVersion: vrs.chakracore
         }
     }
-    else if (process.versions.spidermonkey){
+    
+    if (process.versions.spidermonkey){
          return {
             javascriptEngine: "spidermonkey",
             javascriptEngineVersion: vrs.spidermonkey
         }       
     }
-    else if (process.versions.javascriptcore){
+    
+    if (process.versions.javascriptcore){
         return {
             javascriptEngine: "javascriptcore",
             javascriptEngineVersion: vrs.javascriptcore

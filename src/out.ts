@@ -93,16 +93,27 @@ function consoleUltraRawWrite(
     // @ts-ignore
     out.write(textToWrite);
 
-    if(fileToWrite === true && fileStream){
-        // appendFileSync(finalLatest, textToWrite);
-            // @ts-ignore
-        fileStream.write(textToWrite);
+    if (!fileStream) {
+        return;
     }
-    else if(fileToWrite !== false){
-        // appendFileSync(finalLatest, fileToWrite);
-            // @ts-ignore
-        fileStream?.write(fileToWrite);
+
+    if (fileToWrite) {
+        fileStream.write(textToWrite)
+    } else {
+        fileStream.write(fileToWrite);
     }
+
+
+    // if(fileToWrite === true && fileStream){
+    //     // appendFileSync(finalLatest, textToWrite);
+    //         // @ts-ignore
+    //     fileStream.write(textToWrite);
+    // }
+    // else if(fileToWrite === false){
+    //     // appendFileSync(finalLatest, fileToWrite);
+    //         // @ts-ignore
+    //     fileStream?.write(fileToWrite);
+    // }
 }
 
 

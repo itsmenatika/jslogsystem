@@ -24,8 +24,10 @@ function normalizePath(context: getTerminalOPJTYPE, parts: pathLike): string{
     }
     else finalPath = parts;
 
-   if(isAbsolute(finalPath)) return finalPath;
-   else return resolve(ses.cwd, finalPath);
+   if(isAbsolute(finalPath))
+    return finalPath;
+
+   return resolve(ses.cwd, finalPath);
 }
 
 function isOutsideCwdInternal(session: terminalSession, path: string): boolean{
@@ -142,15 +144,12 @@ function getCwdToShowFromString(context: getTerminalOPJTYPE, thatOne: string): s
         if(toRet === ""){
             return ".";
         }
-        // else if(toRet.startsWith("..")){
-        //     return toRet;
-        // }
-        else{
-            return toRet;
-        }
+
+        return toRet;
     }
+    
     // if isolated cwd is not used
-    else return trm.cwd;  
+    return trm.cwd;  
 }
 
 

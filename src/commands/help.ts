@@ -39,9 +39,7 @@ const commandTable = quickCmdWithAliases("help", {
             const length = args.argsWithoutArguments.length;
 
             // if there was no arguments (the first is called command name)
-            if(
-                length == 0
-            ){
+            if(length === 0) {
                 const commandList = askForCommandApi(this);
 
                 let toDisplay: string[] = [];
@@ -71,9 +69,6 @@ const commandTable = quickCmdWithAliases("help", {
                                 if(found) break;
                             }
                         }
-
-                        
-
 
                         if(!found) continue;
                     }
@@ -107,7 +102,8 @@ const commandTable = quickCmdWithAliases("help", {
 
                 return onlyToRedirect(toDisplay.join(""));
             }
-            else if(length == 1){
+            
+            if(length == 1){
                 const commandList = askForCommandApi(this);
 
                 let forMulti = new multiDisplayer();
@@ -123,87 +119,83 @@ const commandTable = quickCmdWithAliases("help", {
                     // forMulti.push(" in any list!\n", consoleColors.FgRed);
                     return expectedError(`There's no reference to: ${consoleColors.FgYellow}${cmdToCheck}${this.colors.specialTypes_error_common} in any list!`);
                 }
-                else{
-                    // let cmd = commands[cmdToCheck];
+                
+                // let cmd = commands[cmdToCheck];
 
-                    // let cmdTouse;
-                    // let cmdTouseName;
-                    // if(cmd.isAlias){
-                    //     cmdTouseName = cmd.aliasName;
-                    //     cmdTouse = commands[cmd.aliasName as string];
-                    // }
-                    // else{
-                    //     cmdTouse = cmd;
-                    //     cmdTouseName = cmdToCheck;
-                    // } 
+                // let cmdTouse;
+                // let cmdTouseName;
+                // if(cmd.isAlias){
+                //     cmdTouseName = cmd.aliasName;
+                //     cmdTouse = commands[cmd.aliasName as string];
+                // }
+                // else{
+                //     cmdTouse = cmd;
+                //     cmdTouseName = cmdToCheck;
+                // } 
 
-                    const name = commandD[0];
-                    const data = commandD[1];
-
-
-                    const aliases = commandList.find({
-                        aliasName: name,
-                        isAlias: true 
-                    });
-
-                    // let toDisplayAl: string = "";
-                    let toDisplayAl = aliases.map((alias) => alias[0]).join(", ")
-                    // for(const [name, d] of aliases){
-                    //     toDisplayAl += name + ", "
-                    // }
-
-                    // if(aliases.length > 0){
-                    //     toDisplayAl = toDisplayAl.slice(0, -2);
-                    // }
+                const name = commandD[0];
+                const data = commandD[1];
 
 
-                    forMulti.push("_______________", consoleColors.BgYellow + consoleColors.FgYellow);
-                    forMulti.push("\n");
+                const aliases = commandList.find({
+                    aliasName: name,
+                    isAlias: true 
+                });
 
-                    // const commandData = commands[args[1]];
+                // let toDisplayAl: string = "";
+                let toDisplayAl = aliases.map((alias) => alias[0]).join(", ")
+                // for(const [name, d] of aliases){
+                //     toDisplayAl += name + ", "
+                // }
 
-                    forMulti.push(" " + data.usageinfo + "\n\n", consoleColors.FgCyan);
+                // if(aliases.length > 0){
+                //     toDisplayAl = toDisplayAl.slice(0, -2);
+                // }
 
 
-                    forMulti.push("aliases: ", consoleColors.FgGray);
-                    forMulti.push((toDisplayAl == "" ? "NOT FOUND" : toDisplayAl) + "\n", consoleColors.FgWhite);
-            
-                    forMulti.push("categories: ", consoleColors.FgGray);
-                    forMulti.push((data.categories ? data.categories.join(", ") : "") + "\n", consoleColors.FgWhite);
+                forMulti.push("_______________", consoleColors.BgYellow + consoleColors.FgYellow);
+                forMulti.push("\n");
 
-                    forMulti.push("hidden: ", consoleColors.FgGray);
-                    forMulti.push(String(data.hidden) + "\n", consoleColors.FgWhite);
+                // const commandData = commands[args[1]];
 
-                    forMulti.push("changable: ", consoleColors.FgGray);
-                    forMulti.push(String(data.changeable) + "\n", consoleColors.FgWhite);
+                forMulti.push(" " + data.usageinfo + "\n\n", consoleColors.FgCyan);
 
-                    forMulti.push("minimum version: ", consoleColors.FgGray);
-                    forMulti.push((data.minver === undefined ? "NOT SPECIFIED" : data.minver) + "\n", consoleColors.FgWhite);
 
-                    forMulti.push("maximum version: ", consoleColors.FgGray);
-                    forMulti.push((data.maxver === undefined ? "NOT SPECIFIED" : data.maxver) + "\n", consoleColors.FgWhite);
+                forMulti.push("aliases: ", consoleColors.FgGray);
+                forMulti.push((toDisplayAl == "" ? "NOT FOUND" : toDisplayAl) + "\n", consoleColors.FgWhite);
+        
+                forMulti.push("categories: ", consoleColors.FgGray);
+                forMulti.push((data.categories ? data.categories.join(", ") : "") + "\n", consoleColors.FgWhite);
 
-                    forMulti.push("short desc: ", consoleColors.FgGray);
+                forMulti.push("hidden: ", consoleColors.FgGray);
+                forMulti.push(String(data.hidden) + "\n", consoleColors.FgWhite);
 
-                    const description = "desc" in data ? data.desc : "no description specified";
+                forMulti.push("changable: ", consoleColors.FgGray);
+                forMulti.push(String(data.changeable) + "\n", consoleColors.FgWhite);
 
-                    forMulti.push(description + "\n", consoleColors.FgWhite);
+                forMulti.push("minimum version: ", consoleColors.FgGray);
+                forMulti.push((data.minver === undefined ? "NOT SPECIFIED" : data.minver) + "\n", consoleColors.FgWhite);
 
-                    forMulti.push("long desc: ", consoleColors.FgGray);
-                    forMulti.push(data.longdesc + "\n", consoleColors.FgWhite);
+                forMulti.push("maximum version: ", consoleColors.FgGray);
+                forMulti.push((data.maxver === undefined ? "NOT SPECIFIED" : data.maxver) + "\n", consoleColors.FgWhite);
 
-                    forMulti.push("_______________", consoleColors.BgYellow + consoleColors.FgYellow);
-                    forMulti.push("\n")
-                }
+                forMulti.push("short desc: ", consoleColors.FgGray);
+
+                const description = "desc" in data ? data.desc : "no description specified";
+
+                forMulti.push(description + "\n", consoleColors.FgWhite);
+
+                forMulti.push("long desc: ", consoleColors.FgGray);
+                forMulti.push(data.longdesc + "\n", consoleColors.FgWhite);
+
+                forMulti.push("_______________", consoleColors.BgYellow + consoleColors.FgYellow);
+                forMulti.push("\n")
 
                 if(args.isEnding)
                 forMulti.useConsoleWrite(undefined, undefined, this.sessionName);
 
                 return onlyToRedirect(forMulti.toRawString());
-
-                
             }
-
 
             return onlyToRedirect(false);
 

@@ -104,8 +104,11 @@ const commandTable = quickCmdWithAliases("objecttoarray", {
             toRet = toRet[0];
        }
 
-        if(toRet.length == 1) return toRet;
-        else if(toRet.length == 0) return undefined;
+        if(toRet.length == 1)
+            return toRet;
+        if(toRet.length == 0)
+            return undefined;
+        
         return toRet;
     }
 }, ["objtar"])

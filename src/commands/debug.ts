@@ -73,10 +73,10 @@ const commandTable = quickCmdWithAliases("debug", {
                          s.delete("DEBUG");
                         return false;
                     }
-                    else{
-                        s.set("DEBUG", "true");
-                        return true;
-                    }
+                    
+                    s.set("DEBUG", "true");
+                    
+                    return true;
             }
         }
 
@@ -84,10 +84,10 @@ const commandTable = quickCmdWithAliases("debug", {
             s.delete("DEBUG");
             return "DEBUG IS NOW OFF";
         }
-        else{
-            s.set("DEBUG", "true");
-            return "DEBUG IS NOW ON";
-        }
+        
+        s.set("DEBUG", "true");
+
+        return "DEBUG IS NOW ON";
     }
 }, [])
 

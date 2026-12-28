@@ -113,9 +113,6 @@ const commandTable = quickCmdWithAliases("directory", {
                     case "ctime":
                         showCtime = true;
                         break;
-                    case "ctime":
-                        showCtime = true;
-                        break;
                     case "birth":
                         showBirth = true;
                         break;
@@ -128,8 +125,9 @@ const commandTable = quickCmdWithAliases("directory", {
                     default:
                         return expectedError("unknown time flag: " + timeMode);
                 }
+            } else {
+                showMtime = true;
             }
-            else showMtime = true;
 
             owner = true;
             group = true;

@@ -163,12 +163,10 @@ class fullControler extends connectedToSpecificTerminal{
      */
     rawMode(to?: boolean | null): boolean | null{
         // if it's already executing, then change it
-        if(this.#startFlag){
-            if(to !== this.#settings.expectedRawMode && to != null){
-                const s = this.session;
+        if(this.#startFlag && to !== this.#settings.expectedRawMode && to != null){
+            const s = this.session;
 
-                s.in.rawMode(to);
-            }
+            s.in.rawMode(to);
         }
 
         // change internal data
@@ -235,9 +233,8 @@ class fullControler extends connectedToSpecificTerminal{
         if(exact){
             return text === what;
         }
-        else{
-            return text.includes(what);
-        }
+        
+        return text.includes(what);
     }
 
     /**
@@ -269,9 +266,8 @@ class fullControler extends connectedToSpecificTerminal{
         if(exact){
             return text === what;
         }
-        else{
-            return text.includes(what);
-        }
+        
+        return text.includes(what);
     }
 
     /**

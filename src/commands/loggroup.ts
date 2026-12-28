@@ -94,8 +94,10 @@ const commandTable = quickCmdWithAliases("loggroup", {
                         error: args.dashCombined.includes("e")
                     });
 
-                    if(returnType) return toR;
-                    else return true;
+                    if(returnType) 
+                        return toR;
+                    
+                    return true;
                 }
 
             case "current":

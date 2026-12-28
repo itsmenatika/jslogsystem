@@ -131,7 +131,8 @@ const commandTable = quickCmdWithAliases("inspect", {
         if(toRet.length === 0 && !args.dashCombined.includes("a")){
             return undefined;
         }
-        else if(toRet.length === 1 && !args.dashCombined.includes("a")){
+        
+        if(toRet.length === 1 && !args.dashCombined.includes("a")){
             return toRet[0];
         }
 

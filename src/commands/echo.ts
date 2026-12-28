@@ -126,10 +126,12 @@ const commandTable = quickCmdWithAliases("echo", {
         for(let i = 0; i < Object.keys(psD).length; i++){
             varTable[String(i) as keyof typeof varTable] = psD[i];
             
-            if(typeof psD[i] === "object"){
-                for(const key of Object.keys(psD[i])){
-                    flatObj[key] = psD[i][key];
-                }
+            if(typeof psD[i] !== "object"){
+                continue;
+            }
+
+            for(const key of Object.keys(psD[i])){
+                flatObj[key] = psD[i][key];
             }
         }
 

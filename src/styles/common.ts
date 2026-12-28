@@ -183,8 +183,9 @@ function stylesNames(like?: RegExp | string): string[]{
  * @returns undefined or that style
  */
 function getExactStyle(name: string): undefined | terminalStylesProvide{
-    if(Object.hasOwn(styleList, name)) return styleList[name];
-    else return undefined;
+    if(Object.hasOwn(styleList, name)) 
+        return styleList[name];
+    return undefined;
 }
 
 /**
