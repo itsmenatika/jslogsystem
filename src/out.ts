@@ -93,6 +93,7 @@ function consoleUltraRawWrite(
     // @ts-ignore
     out.write(textToWrite);
 
+    // if there's no stream, then why try to write?
     if (!fileStream) {
         return;
     }
@@ -108,18 +109,6 @@ function consoleUltraRawWrite(
         fileStream.write(fileToWrite);
     }
     // if it's false, then do nothing
-
-
-    // if(fileToWrite === true && fileStream){
-    //     // appendFileSync(finalLatest, textToWrite);
-    //         // @ts-ignore
-    //     fileStream.write(textToWrite);
-    // }
-    // else if(fileToWrite === false){
-    //     // appendFileSync(finalLatest, fileToWrite);
-    //         // @ts-ignore
-    //     fileStream?.write(fileToWrite);
-    // }
 }
 
 
