@@ -122,6 +122,8 @@ CLEAN SIGNS
 ![CLASSIC STYLE](docs/classicStyle.png)
 CLASSIC
 
+remember that names are written in the lowercase in jslogsystem
+
 ### how to add them?
 
 example code:
@@ -163,8 +165,10 @@ Fullcontroler temporaily removes all jslogsystem listeners from streams and rest
 
 > [!NOTE]
 > all your listeners will be removed after code is completed!
+
 > [!NOTE]
 > this -> use something that can give a session context. it can be almost everything. If you don't have any, just write name of your current session (the first session is always "main").
+
 > [!NOTE]
 > fulcon currently doesn't properly support creating new streams for session.out and that's why you should provide the orginal one
 
