@@ -7,13 +7,33 @@ import { printTextBox } from "./formatingSessionDependent.js";
 
 
 /**
- * @lowlevel
+ * 
+ * LOW LEVEL
  * 
  * writes a simple text to the screen
  * 
+ * example: 
+ * ```js
+ * screenWrite('meow', this);
+ * ```
  * 
- * @param data data to write
- * @param terminal terminal like. It defaults to "main"
+ * remember that stuff written there will not be saved to any file
+ * 
+ * 
+ * @param {any} data data to write
+ * @param {getTerminalOPJTYPE} terminal terminal like. It defaults to "main"
+ * 
+ * @exception it will throw an exception if terminal is not available
+ * 
+ * @version 1.3.5
+ * @since 1.3.5
+ * 
+ * @see fileWrite
+ * @see fileAndScreenWrite
+ * @see consoleUltraWrite
+ * @see consoleWrite
+ * @see consolePairWrite
+ * @see consoleMultiWrite
  */
 function screenWrite(
     data: any,
@@ -24,13 +44,32 @@ function screenWrite(
 }
 
 /**
- * @lowlevel
+ * LOW LEVEL
  * 
  * writes a simple text to the file
+ * 
+ * example:
+ * ```js
+ * fileWrite("fileCat", this);
+ * ```
+ * 
+ * remember that provided stuff will not be written on the screen
  * 
  * 
  * @param data data to write
  * @param terminal terminal like. It defaults to "main"
+ * 
+ * @exception it will throw an exception if terminal is not available
+ * 
+ * @version 1.3.5
+ * @since 1.3.5
+ * 
+ * @see screenWrite
+ * @see fileAndScreenWrite
+ * @see consoleUltraWrite
+ * @see consoleWrite
+ * @see consolePairWrite
+ * @see consoleMultiWrite
  */
 function fileWrite(
     data: any,
@@ -42,13 +81,44 @@ function fileWrite(
 
 
 /**
- * @lowlevel
+ * IT'S A VERY LOW LEVEL. CONSIDER USING consoleWrite instead 
+ * (or consoleMultiWrite or multiDisplayer if you want to have more abstraction)
  * 
- * writes a simple text to the file
+ * screenWrite() is also a better choice
+ * 
+ * it just prints (or also writes to a file) as it says.
+ * it will not care about displayed anything. It won't check for anything.
+ * Use it on your own risk!
+ * 
+ * it requires by default disabling the textbox visibility and then turning it on!
+ * (something that consoleWrite does itself!)
+ * 
+ * it does not print a new line!
+ * 
+ * It can cause a lot of undesired and unexpected behaviour with the cause without the caution
+ * 
+ * writes a simple text to the file and to the screen. It's an equivalent of using ScreenWrite and fileWrite simultaneously
+ * 
+ * example:
+ * ```js
+ *      fileAndScreenWrite("meow", this);
+ * ```
  * 
  * 
  * @param data data to write
  * @param terminal terminal like. It defaults to "main"
+ * 
+ * @exception it will throw an exception if terminal is not available
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
+ * 
+ * @see fileWrite
+ * @see fileAndScreenWrite
+ * @see consoleUltraWrite
+ * @see consoleWrite
+ * @see consolePairWrite
+ * @see consoleMultiWrite
  */
 function fileAndScreenWrite(
     data: any,
@@ -75,12 +145,35 @@ function fileAndScreenWrite(
  * it does not print a new line!
  * 
  * It can cause a lot of undesired and unexpected behaviour with the cause without the caution
+ * 
+ * It's a good alternative to use if you want a higher compatibility compared to fileWrite and screenWrite (they were added later)
+ * 
+ * example:
+ * ```js
+ *  consoleUltraRawWrite(
+ *      "textToBeDisplayed",
+ *      "textToWrite",
+ *      outStream,
+ *      fileStream
+ * );
+ * ```
  *
  * 
  * @param textToWrite the raw text to print
  * @param fileToWrite what to print to a file log. a string will be printed directly. The booleans will cause a special behaviour, where false means no writting to a file and true means copying the first argument
  * @param out out stream
  * @param fileStream fileStream
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
+ * 
+ * @see fileWrite
+ * @see fileAndScreenWrite
+ * @see screenWrite
+ * @see consoleWrite
+ * @see consolePairWrite
+ * @see consoleMultiWrite
+ * 
  */
 function consoleUltraRawWrite(
     textToWrite: string, 
@@ -119,11 +212,26 @@ type streamArray = [Writable, Writable];
  * 
  * if you want even more low level and faster api use consoleUltraRawWrite()
  * 
+ * example:
+ * ```js
+ *  consoleWrite(":3", ConsoleColors.BgGray, undefined, undefined, "innyterminal");
+ * ```
+ * 
  * @param textToWrite the text to write
  * @param WithColor color (optional). Defaults to consoleColors.Reset
  * @param writeToFile whether it should be written to the file. defaults to true
  * @param end the end symbol. defaults to \n
  * @param terminal the terminal name, terminal session, command context or another object that is able to be converted to a terminal
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
+ * 
+ * @see fileWrite
+ * @see fileAndScreenWrite
+ * @see screenWrite
+ * @see consoleUltraRawWrite
+ * @see consolePairWrite
+ * @see consoleMultiWrite
  */
 function consoleWrite(
     textToWrite: string, 
@@ -171,10 +279,26 @@ function consoleWrite(
 }
 
 /**
- * allows you to write double input (with colors and without to not mess with logs files)
+ * allows you to write double input (with colors and ansi codes and without to not mess with logs files)
+ * 
+ * example:
+ * ```js
+ *  consolePairWrite('s', 's');
+ * ```
+ * 
  * @param withoutColors 
  * @param withColors 
  * @param terminal the terminal name
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
+ * 
+ * @see fileWrite
+ * @see fileAndScreenWrite
+ * @see screenWrite
+ * @see consoleUltraRawWrite
+ * @see consoleWrite
+ * @see consoleMultiWrite
  */
 function consolePairWrite(
     withoutColors: string, 
@@ -213,8 +337,9 @@ function consolePairWrite(
  * the length of texts array and colors array have to be the exact match!
  * 
  * example:
- * 
+ * ```js
  * consoleMultiWrite(["MEOW", " :3s"], [consoleColors.fgRed, consoleColors.fgBlue]);
+ * ```
  * 
  * you can also use multiple colors
  * 
@@ -224,6 +349,16 @@ function consolePairWrite(
  * @param terminal the terminal name
  * @param writeToFile whether to write it to file or only to console
  * @param end the end symbol. It defaults to \n
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
+ * 
+ * @see fileWrite
+ * @see fileAndScreenWrite
+ * @see screenWrite
+ * @see consoleUltraRawWrite
+ * @see consoleWrite
+ * @see consolePairWrite
  */
 function consoleMultiWrite(
     texts: string[], 
