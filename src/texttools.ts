@@ -10,7 +10,6 @@
 
 import { Writable } from "node:stream";
 import { streamWrapper, withWriteFunc } from "./ultrabasic.js";
-import { Blob } from "node:buffer";
 
 const ansiEscape = '\x1b';
 
