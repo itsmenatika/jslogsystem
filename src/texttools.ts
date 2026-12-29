@@ -1,3 +1,13 @@
+/*
+    BASIC texttools
+
+    PURPOSE: quick tools to help generate or edit strings
+    ESSENTIAL: YES
+    DATE OF CREATION: circa 2024 (as part of one file system) and circa 2025 as an module
+    WARNINGS: Edit with caution. Those are essential to working of jslogsystem
+    ADDITIONAL INFORMATION:
+*/
+
 import { Writable } from "node:stream";
 import { streamWrapper, withWriteFunc } from "./ultrabasic.js";
 import { Blob } from "node:buffer";
