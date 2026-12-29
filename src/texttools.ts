@@ -240,7 +240,9 @@ const minecraftColorPallete: Record<string, consoleColor> = {
     "r": consoleColors.Reset
 }
 
-type varTableType = Record<string, string | object>;
+type varTableType = Record<string, string | object> & {
+    interpreter?: (data: string) => Promise<string | Buffer>
+};
 
 
 /**
@@ -250,73 +252,101 @@ type varTableType = Record<string, string | object>;
  * @returns parsed string
  */
 async function templateReplacer(from: string, varTable: varTableType = {}): Promise<string>{
-    let toRet: string[] = [];
+    let toRet: string[] = []; // the result of using a template using a varTable. It will be returned. 
+    // string[] are like string builders in java. they're faster in some scenarios in javascript
+    // strings are inmuttable in javascript, so yeah. it would use more memory and be slower otherwise
 
+    // iterate through every single character in the provided template
     for(let i = 0; i < from.length; i++){
-        const char = from[i];
+        const char = from[i]; // <- gets a const (it's faster in javascript than iterating using of or in)
 
+        // use a switch to detect special characters
         switch(char){
+            // paragraph (a special character; a section sign) -> in the case of templates it's a quick color modifier
+            // inspired by minecraft color system (link: https://minecraft.fandom.com/wiki/Formatting_codes)
             case "§":
-                i++;
-                if(i < from.length){
-                    const charToGetFromPallete = from[i];
+                i++; // skip to the next character, so we can get the code of color later
 
+                // if there's an additional character after that sign
+                if(i < from.length){
+                    const charToGetFromPallete = from[i]; // get color code
+
+                    // however if there's was no more characters, then add it that sign directly instead of formatting
+                    // it's not really neccessary, but typescript wants that due to type checking
                     if(!charToGetFromPallete){
                         toRet.push("§");
-                        break;
+                        break; // skip that iteration, aka parse the next character
                     }
 
+                    // however if there's was no color with that code, then add it that sign directly instead of formatting
                     if(!Object.hasOwn(minecraftColorPallete, charToGetFromPallete)){
                         toRet.push("§" + charToGetFromPallete);
-                        break;
+                        break; // skip that iteration, aka parse the next character
                     }
 
+                    // add color ASCII codes
                     toRet.push(minecraftColorPallete[charToGetFromPallete]);
                     break;
                 }
 
+                // however if there's was no more characters, then add it that sign directly instead of formatting
                 toRet.push("§");
                 break;
+            // variables {VARIABLENAME} parsing
             case "{":
-                i++;
+                i++; // skip to the next charater
 
-                let startI: number = i;
-                let cur: string | object = varTable;
+                let startI: number = i; // the start of current value to traverse through
+                let cur: string | object = varTable; // the start of traversal (head)
+
+                // LOOP to traverse through var table in the attempt of finding the right variable name
                 while(
-                    i < from.length
+                    i < from.length // if somehow we went out of bounds, then just ditch it
                 ){
+                    // if there's a new value to traverse through. It also catches the edge case if there's no name like:
+                    // {} or {da.}
                     if(from[i] === "." || from[i] === "}"){
-                        const nameToTraverse: string = from.slice(startI, i).trim();
+                        const nameToTraverse: string = from.slice(startI, i).trim(); // get the value to traverse and trim that value to allow { VALUENAME }
 
+                        // if somehow it's empty (that edge case mentioned before)
                         if(nameToTraverse.length === 0){
-                            throw new ReferenceError("Was unable to traverse using empty string");
+                            throw new ReferenceError("Was unable to traverse using an empty string");
                         }
 
+                        // because we are at } in {meow} or . in {meow.next} we have to skip to the next character in case there's more values to traverse
+                        // if there's no more values to traverse. it wont be used anyway, so being out of bounds there is okay as startI is not used then
                         startI = i + 1;
 
+                        // if current head of traversal is not an object. then we can't traverse through it
+                        // it also allows to traverse through arrays: {ar.0} {ar.1} because javascript arrays are objects
                         if(typeof cur !== "object"){
                             throw new ReferenceError("Unknown reference to " + nameToTraverse);
                         }
 
+                        // traverse!
                         cur = cur[nameToTraverse as keyof typeof cur];
 
+                        // if value is undefined or cur, then we can be sure that there's no appropiate value
                         if(cur === undefined || cur === null){
                             throw new ReferenceError("Unknown reference to " + nameToTraverse);
                         }
                     }
 
-                    if(from[i] === "}") break;
+                    if(from[i] === "}") break; // if {} was closed, then it's no longer a variable name
 
-                    i++;
+                    i++; // if it's still a name, then increase the current character count
                 }
 
+                // if it's an object, then of course YOU CAN DIPLAY IT
+                // Buffer.isBuffer(cur) allow to check for buffer like variables: strings, buffers themselves, numbers or booleans
                 if(typeof cur === "object" && !Buffer.isBuffer(cur)){
                     throw new ReferenceError("You can't reference anything else than strings, buffers, numbers or booleans");
                 }
 
+                // push it but also change it to a string because that's an ducking array of strings
                 toRet.push(String(cur));
 
-                
+                // skip other stuff till } (it's a safe guard that mostly is for typescript purposes). I dont even know if it's used
                 if(
                     !(i < from.length) ||
                     from[i] != "}"
@@ -324,30 +354,38 @@ async function templateReplacer(from: string, varTable: varTableType = {}): Prom
                     throw new SyntaxError("} is missing");
                 }
 
-                break;
+                break; // to the next character (we should be at } in every possible scenario)
 
+            // parsing of commands: ${command} -> the usage of provided interpreter (it should be provided at varTable.intepreter()) and be of type: async (data: string) => string
+            // it also allows to print § by $$
+            // it also allows for quick variables: $A -> {A} where a is only one sign! | $0 -> {0} $a -> {a}
             case "$":
-                i++;
+                i++; // to the next character
 
+                // get the current character
                 const numChar = from[i];
                 if(!numChar){
                     throw new SyntaxError("$ requires next data to be passed");
                 }
                 
+                // if it's $, then
                 if(numChar === "$"){
                     toRet.push("§");
-                    break;
+                    break; // parse next char
                 }
 
+                
+                // if it's an interpreter
                 if(numChar === "{"){
-                    i++;
+                    i++; // next character then!
 
 
-                    const temp: string[] = [];
-                    let g: number = i;
+                    const temp: string[] = []; // a list of strings to join later
+                    let g: number = i; // start of the current string
                     while(
                         i < from.length
                     ){
+                        // \} = } instead of ending
                         if(
                             from[i] === "\\"
                             &&
@@ -367,49 +405,64 @@ async function templateReplacer(from: string, varTable: varTableType = {}): Prom
                             g = i;
                         }
 
+                        // in case there's end
                         if(from[i] == "}"){
                             temp.push(
                                 from.slice(g, i)
                             );
-                            break;
+                            break; // break from that loop
                         }
 
 
-                        i++;
+                        i++; // next character to consume
                     }
 
-
+                    // get a new string to use in the attached interpreter
                     const toUse = temp.join("");
 
+                    // check if there's interpreter attached to varTable
                     if(!varTable.interpreter){
                         throw new Error("no interpreter");
                     }
                     
-
-                    // @ts-ignore
+                    // use the intepreter
                     toRet.push(String(await varTable.interpreter(toUse)));
 
-
-
+                    // if there's no ending, then be angry!
                     if(from[i] !== "}"){
                         throw new SyntaxError("} expected");
                     }
 
 
-                    break;
+                    break; // parse next characters outside of that block
                 }
+
+
+                // quick variables: $A -> {A} where a is only one sign! | $0 -> {0} $a -> {a}:
                 
+                // check if there's a reference to that
                 if(!Object.hasOwn(varTable, numChar)){
                     throw new ReferenceError("Unknown reference to " + numChar);
                 }
 
+                // if there is, then push it
                 toRet.push(String(varTable[numChar]));
-                break;
-            case "\\":
-                i++;
 
+                break;
+            // \CHAR escape sequence
+            case "\\":
+                i++; // next character
+
+                // if \ was put at the end of the template, then just print \
+                if(i >= from.length){
+                    toRet.push("\\");
+                    break;
+                }
+
+                // get the code
                 const specialChar = from[i];
 
+                // if \ was put at the end of the template, then just print \
                 if(!specialChar){
                     toRet.push("\\");
                     break;
@@ -437,9 +490,17 @@ async function templateReplacer(from: string, varTable: varTableType = {}): Prom
                     case "t":
                         toRet.push("\t");
                         break;
+                    // \a is a custom escape character that points to ansiEscape code
+                    // it's equivalent to \x1B or 
                     case "a":
+                    case "e": 
                         toRet.push(ansiEscape);
                         break;
+                    // \0 is currently not allowed
+                    // case "0":
+                    //     toRet.push("\0s");
+                    //     break;
+                    // hexademical \xAB
                     case "x":
                         i++;
                         const firstChar = from[i];
@@ -465,6 +526,7 @@ async function templateReplacer(from: string, varTable: varTableType = {}): Prom
 
                         toRet.push(toAdd);
                         break;
+                    // \cC where C is the code is an alias to §C where C is the code
                     case "c":
                         i++;
                         if(i < from.length){
@@ -487,18 +549,19 @@ async function templateReplacer(from: string, varTable: varTableType = {}): Prom
                         toRet.push("\\c");
                         
                         break;
+                    // if there's no dedicated special usage then just print the code \2 -> 2
                     default:
                         toRet.push(specialChar);
-                        break;
+                        break; 
                 }
-                break;
+                break; // next char
             default:
-                toRet.push(char);
+                toRet.push(char); // if it's not a special template character, then just print that character
         }
     }
 
 
-    return toRet.join("");
+    return toRet.join(""); // join all parsed data and return it
 }
 
 // function capitalize(text: string): string{
