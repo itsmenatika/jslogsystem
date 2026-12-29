@@ -149,7 +149,7 @@ const alternateBufferCODEExit = ansiEscape + "[?1049l";
  * @returns `The error with the task: '${taskName}'. The error message:\n${formatError(error)}\n`
  * 
  * @version 1.3.0
- * @since 1.2.0
+ * @since 1.0.1
  */
 function formatTaskError(taskName: string, error: any): string{
     return `The error with the task: '${taskName}'. The error message:\n${formatError(error)}\n`;
@@ -161,7 +161,7 @@ function formatTaskError(taskName: string, error: any): string{
  * @returns the formated string
  * 
  * @version 1.3.0
- * @since 1.2.0
+ * @since 1.0.0
  */
 const formatError = (error: any): string => {
     return typeof error === "object" && Object.hasOwn(error, "stack") ? error.stack : error;
@@ -278,7 +278,7 @@ function combineColors(...colors: consoleColor[]): consoleColorsMulti{
  * @internal
  * 
  * @version 1.3.0
- * @since 1.3.0
+ * @since 1.0.0
  */
 const minecraftColorPallete: Record<string, consoleColor> = {
     "1": consoleColors.FgBlack,

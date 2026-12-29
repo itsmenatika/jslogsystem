@@ -234,7 +234,7 @@ type streamArray = [Writable, Writable];
  * @param terminal the terminal name, terminal session, command context or another object that is able to be converted to a terminal
  * 
  * @version 1.3.0
- * @since 1.3.0
+ * @since 1.0.0
  * 
  * @see fileWrite
  * @see fileAndScreenWrite
@@ -361,7 +361,7 @@ function consolePairWrite(
  * @param end the end symbol. It defaults to \n
  * 
  * @version 1.3.0
- * @since 1.3.0
+ * @since 1.0.1
  * 
  * @see fileWrite
  * @see fileAndScreenWrite
