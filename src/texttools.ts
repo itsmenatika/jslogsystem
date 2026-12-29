@@ -175,6 +175,9 @@ const textBoxPrefix: string = `${consoleColors.Reset}> ${consoleColors.FgYellow}
  * USE: formatViewTextbox instead!
  * 
  * prints the viewTextbox
+ * 
+ * @version 1.3.0
+ * @since 1.2
  */
 function printViewTextbox(text: string = "", stream: Writable | streamWrapper<withWriteFunc> = process.stdout){
     // i know that it's safe. i wont write a guard closure only to find out the function on writable and streamWrapper is identical!
