@@ -6,7 +6,7 @@ current version being watched:
 
 | Version | Supported          | expiration date  |
 | ------- | ------------------ | ---------------- |
-| 1.3.7 (LTS)     | :white_check_mark: | CURRENT        |  
+| 1.3.7      | :white_check_mark: | CURRENT        |  
 | 1.3.6     | :white_check_mark: | 2027.08.01        |  
 | 1.3.5 (LTS)     | :white_check_mark: | LTS        |  
 | 1.3.4     | :white_check_mark: | 2027.03.01  |  
