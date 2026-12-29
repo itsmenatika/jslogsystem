@@ -8,11 +8,11 @@
     ADDITIONAL INFORMATION:
 */
 
-import Stream, { Writable } from "stream";
+import { Writable } from "stream";
 import { stripVTControlCharacters } from "util";
-import { clearEntireLineCODE, consoleColorRGB, consoleColors, consoleColorsMulti, printViewTextbox } from "./texttools.js";
+import { clearEntireLineCODE, consoleColorRGB, consoleColors, consoleColorsMulti } from "./texttools.js";
 import { logSystemError, streamWrapper, withWriteFunc } from "./ultrabasic.js";
-import { getTerminal, getTerminalOPJ, getTerminalOPJTYPE, terminalSession } from "./programdata.js";
+import { getTerminalOPJ, getTerminalOPJTYPE, terminalSession } from "./programdata.js";
 import { printTextBox } from "./formatingSessionDependent.js";
 
 
