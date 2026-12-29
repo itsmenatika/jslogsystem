@@ -1,3 +1,13 @@
+/*
+    BASIC out
+
+    PURPOSE: to manage out streams and write to them
+    ESSENTIAL: YES
+    DATE OF CREATION: circa 2024 (as part of one file system) and circa 2025 as an module
+    WARNINGS: Edit with caution. Those are essential to working of jslogsystem
+    ADDITIONAL INFORMATION:
+*/
+
 import Stream, { Writable } from "stream";
 import { stripVTControlCharacters } from "util";
 import { clearEntireLineCODE, consoleColorRGB, consoleColors, consoleColorsMulti, printViewTextbox } from "./texttools.js";
