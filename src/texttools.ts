@@ -11,16 +11,31 @@
 import { Writable } from "node:stream";
 import { streamWrapper, withWriteFunc } from "./ultrabasic.js";
 
+/** a quick access to an ansi code used to control the behaviour of terminal */
 const ansiEscape = '\x1b';
 
 /**
  * allows you to easily create multilined strings without bad readability in code
+ * 
+ * example:
+ * ```js
+ *  const text = multiLineConstructor(
+ *  "s",
+ *  "d"
+ * );
+ * ```
+ * 
  * @param data the data
  * @returns joined data with \n
+ * 
+ * @version 1.3.0
+ * @since 1.2.0
  */
 function multiLineConstructor(...data: string[]): string{
     return data.join("\n");
 }
+
+// color types to ease the management of types
 
 type consoleColor = string;
 type consoleColorsMulti = string;
@@ -30,10 +45,19 @@ type allColorType = consoleColor | consoleColors | consoleColorsMulti | consoleC
 
 /**
  * generate a new ansi Color with rgb
+ * 
+ * example:
+ * ```js
+ *  const data = generateAnsiColor(25, 25, 25);
+ * ```
+ * 
  * @param red 
  * @param green 
  * @param blue 
  * @returns the ansi color
+ * 
+ * @version 1.3.0
+ * @since 1.2.0
  */
 function generateAnsiColor(red: number, green: number, blue: number): consoleColorRGB {
   return `${ansiEscape}[38;2;${red};${green};${blue}m`;
@@ -41,6 +65,9 @@ function generateAnsiColor(red: number, green: number, blue: number): consoleCol
 
 /**
  * colors
+ * 
+ * @version 1.3.0
+ * @since 1.2.0
  */
 enum consoleColors{
     Reset = ansiEscape + "[0m",
@@ -94,6 +121,8 @@ enum consoleColors{
 //     "who": consoleColors.FgMagenta
 // }  
 
+// quick access ansi code sequences
+
 const clearEntireLineCODECursorEnd = ansiEscape + "[0K";
 const clearEntireLineCODEStartCursor = ansiEscape + "[1K";
 const clearEntireLineCODE = ansiEscape + "[2K";
@@ -109,9 +138,18 @@ const alternateBufferCODEExit = ansiEscape + "[?1049l";
 
 /**
  * returns unified formated error
+ * 
+ * example:
+ * ```js
+ * formatTaskError("superTask", error);
+ * ```
+ * 
  * @param taskName the name of the task
  * @param error the error
  * @returns `The error with the task: '${taskName}'. The error message:\n${formatError(error)}\n`
+ * 
+ * @version 1.3.0
+ * @since 1.2.0
  */
 function formatTaskError(taskName: string, error: any): string{
     return `The error with the task: '${taskName}'. The error message:\n${formatError(error)}\n`;
@@ -121,6 +159,9 @@ function formatTaskError(taskName: string, error: any): string{
  * formats an error to allow the stack view
  * @param error some kind of error
  * @returns the formated string
+ * 
+ * @version 1.3.0
+ * @since 1.2.0
  */
 const formatError = (error: any): string => {
     return typeof error === "object" && Object.hasOwn(error, "stack") ? error.stack : error;
@@ -144,14 +185,40 @@ function printViewTextbox(text: string = "", stream: Writable | streamWrapper<wi
 
 
 
+/**
+ * generate an ansi code sequence for absolute cursor
+ * @param {number} x
+ * @param {number} y
+ * @returns {string} sequence
+ *
+ * @version 1.3.0
+ * @since 1.3.0
+ */
 function cursorAbs(x: number, y: number): string{
     return `${ansiEscape}[${y};${x}H`;
 }
 
+/**
+ *  generate an ansi code sequence to absolute column
+ * @param x 
+ * @returns {string} sequence
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
+ */
 function cursorAbsColumn(x: number): string{
     return `${ansiEscape}[`;
 }
 
+/**
+ * generate an ansi code sequence for relative cursor
+ * @param {number} x
+ * @param {number} y
+ * @returns {string} sequence
+ *
+ * @version 1.3.0
+ * @since 1.3.0
+ */
 function cursorRel(x: number, y: number): string{
     let s = "";
 
@@ -184,8 +251,16 @@ function cursorRel(x: number, y: number): string{
  * 
  * IT DOESNT WORK with colors created with libraries like chalk or with generateAnsiColor
  * 
- * @param colors colors
- * @returns the combined colors
+ * example:
+ * ```js
+ *  const code = combinecolors(consoleColor.FgRed, consolecolor.Reverse);
+ * ```
+ * 
+ * @param {...consoleColor[]} colors
+ * @returns {consoleColorsMulti} the combined colors
+ * 
+ * @version 1.3.0
+ * @since 1.2.0
  */
 function combineColors(...colors: consoleColor[]): consoleColorsMulti{
     let toReturn: consoleColorsMulti = "";
@@ -197,7 +272,14 @@ function combineColors(...colors: consoleColor[]): consoleColorsMulti{
     return toReturn;
 }
 
-
+/**
+ * a quick lookup table for minecraft colors
+ * 
+ * @internal
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
+ */
 const minecraftColorPallete: Record<string, consoleColor> = {
     "1": consoleColors.FgBlack,
     "2": consoleColors.FgBlue,
@@ -249,6 +331,9 @@ const minecraftColorPallete: Record<string, consoleColor> = {
     "r": consoleColors.Reset
 }
 
+/**
+ * a lookup of an interpreter of variables
+ */
 type varTableType = Record<string, string | object> & {
     interpreter?: (data: string) => Promise<string | Buffer>
 };
@@ -259,6 +344,9 @@ type varTableType = Record<string, string | object> & {
  * @param from starting string
  * @param varTable variable list
  * @returns parsed string
+ * 
+ * @version 1.3.6
+ * @since 1.3.0
  */
 async function templateReplacer(from: string, varTable: varTableType = {}): Promise<string>{
     let toRet: string[] = []; // the result of using a template using a varTable. It will be returned. 
@@ -584,6 +672,14 @@ async function templateReplacer(from: string, varTable: varTableType = {}): Prom
 //     return data.join("");
 // }
 
+/**
+ * capitalize characters
+ * @param {string} text 
+ * @returns {string} capitalized text
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
+ */
 function capitalize(text: string): string{
     return text.replace(/\b\w/g, c => c.toUpperCase());
 }
