@@ -602,6 +602,7 @@ export {
     showCursorCODE,
     cursorAbs,
     cursorRel,
+    cursorAbsColumn,
 
     minecraftColorPallete,
     templateReplacer,
