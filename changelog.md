@@ -4,6 +4,9 @@
 
 ### 1.3.7
 
+code changes:
+  * more comments
+
 api changes:
   * command compund type has been moved to an api command/types out of the tool commandCollection
 
@@ -20,6 +23,7 @@ bugfixes:
   * json command now properly displays its docs
   * cursor diplay code and color reset code are now properly sent after crashing or exiting. The bug mostly occured on linux
   * unknown command special type return spelling mistake
+  * cursorAbsColumn was not exported from texttools
 
 code:
   * code got more beatifued and simplified
