@@ -68,16 +68,32 @@ function getCurrentVersionOfLogSystem(as: "number" | "string" = "string", sessio
 // let viewTextBox: boolean = config.viewTextBox; // whether text box is visible
 // let blockLogsVar: boolean = config.blockLogsVar;
 
+/**
+ * describes a details of a specified bind
+ * 
+ * @version 1.2.0
+ * @since 1.2.0
+ */
 interface bindDetail{
     name: string,
     command: string,
     executor: string
 }
 
-
+/**
+ * describes a bind
+ * 
+ * @version 1.2.0
+ * @since 1.2.0
+ */
 type bindData = Record<string, bindDetail>;
 
-
+/**
+ * the state of a session of being delegate to another function
+ * 
+ * @version 1.3.5
+ * @since 1.3.5
+ */
 enum sessionState{
     default,
     delegate
@@ -87,12 +103,31 @@ enum sessionState{
 type inputDelegatefunction = (data: any, session: terminalSession) => Promise<void>;
 type inputRejectFunction = (reason: any, session: terminalSession) => Promise<void>;
 
-
+/**
+ * the stream data
+ * 
+ * session streams are a feature function that is not yet implemented
+ * 
+ * @version 1.3.5
+ * @since 1.3.5
+ * @todo
+ */
 interface streamData{
     stream: Stream
 }
 
+/**
+ * the session table of streams
+ * 
+ * session streams are a feature function that is not yet implemented
+ * 
+ * @version 1.3.5
+ * @since 1.3.5
+ * @todo
+ */
 const globalStreamTable: Record<string, streamData> = {};
+
+// MOUSE reporting. YET TO be implemented @todo
 
 enum mouseEventReportingType{
     noEvents,
@@ -124,10 +159,16 @@ interface logDelayedEntry{
 
 /**
  * a structure containing all session information
+ * 
+ * @version 1.3.5
+ * @since 1.3.0
  */
 interface terminalSession{
     /**
      * the name of the session that is used to recall the session
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     sessionName: string,
 
@@ -135,86 +176,137 @@ interface terminalSession{
      * a link to config data consisting of static config that was used to create specific session.
      * 
      * Config is not guranteed to be unique to a single session
+     * 
+     * @version 1.3.5
+     * @since 1.3.0
      */
     config: configData,
 
     /**
      * a timestamp on which that session was started
+     * 
+     * @version 1.3.0
+     * @since 1.3.0 (1.0 as a part of something else)
      */
     uptime: number,
 
     /**
      * text currently stored in inputbox
+     * 
+     * @version 1.3.0
+     * @since 1.3.0 (1.0 as a part of something else)
      */
     text: string,
     
     /**
      * history of sent commands on the session
+     * 
+     * @version 1.3.0
+     * @since 1.3.0 (1.0 as a part of something else)
      */
     commandHistory: string[],
 
     /**
      * an index used to retrieving the specific entry in the command history
+     * 
+     * @version 1.3.0
+     * @since 1.0. (1.0 as a part of something else)
      */
     indexCommandHistory: number | null,
 
     /**
      * input writting offset
+     * 
+     * @version 1.3.0
+     * @since 1.3.0 (1.1 as a part of something else)
      */
     relativeTextboxPos: number,
 
     /**
      * previous render of inputbox. Used for cleaning
+     * 
+     * @version 1.3.3
+     * @since 1..3.3
      */
     previousInputRender: string,
 
     /**
      * whether the inputbox is expected to be rendered. It's recommended to use an api or a tool instead of changing it manually!
+     * 
+     * @version 1.3.0
+     * @since 1.3.0 (1.0 as a part of something else)
      */
     viewTextbox: boolean,
 
     /**
      * whether a textbox can currently be used
+     * 
+     * @version 1.3.1
+     * @since 1.3.1
      */
     blockTextboxTyping: boolean,
 
 
     /**
      * the current pre-calculated group string (a kind of cache)
+     * 
+     * @version 1.3.0
+     * @since 1.3.0 (1.2.0 as a part of something else)
      */
     currentGroupString: string,
 
     /**
      * list of log groups created
+     * 
+     * @version 1.3.0
+     * @since 1.3.0 (1.2.0 as a part of something else)
      */
     logGroups: string[],
 
     /**
      * internal session timers
+     * 
+     * @version 1.3.0
+     * @since 1.3.0 (1.2.0 as a part of something else)
      */
     timers: Record<string, number>,
     /**
      * internal session counters
+     * 
+     * @version 1.3.0
+     * @since 1.3.0 (1.0 as a part of something else)
      */
     counterTable: Record<string, number>,
 
     /**
      * a link to streamWrapper intented to serve as stdout
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     out: streamWrapper<withWriteFunc | undefined>,
 
     /**
      * a table of user binds
+     * 
+     * @version 1.3.0
+     * @since 1.3.0 (1.2.0 as a part of something else)
      */
     bindTable: bindData,
 
     /**
      * a link to streamWrapper intented to serve as stdin
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     in: streamWrapper<typeof process.stdin | undefined>,
 
     /**
      * a link to streamWrapper intented to serve as stdout::file
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     fileout: streamWrapper<withWriteFunc | undefined>,
 
@@ -222,18 +314,29 @@ interface terminalSession{
      * The way of receiving logs
      * 
      * It can be normal, block or wait
+     * 
+     * NOTE: it started worked properly only since 1.3.5!
+     * 
+     * @version 1.3.5
+     * @since 1.3.0
      */
     logsReceive: logsReceiveType,
 
 
     /**
      * process that is used as a main process of that session
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     procLinked?: typeof process,
 
 
     /**
      * current working directory
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     cwd: string,
 
@@ -241,56 +344,94 @@ interface terminalSession{
 
     /**
      * an internal link to previous in function (don't relay on setting it manually there)
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     inHandlerFuncPrev?: Function,
 
     /**
      * internal flags changing the behaviour of the terminal. Flags should not be a complicated objects and are mostly used internally. Use environment for more advanced stuff as it has a lot better api
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     flags: Record<string, any>,
 
     /**
      * a cache of the terminal that is managed by itself. It should not been managed manually. You can use apis to add (-set) stuff to cache, but you should never remove something from it.
+     * 
+     * Don't relay on setting it manually
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     cache: Record<string, any>,
 
     /**
      * environment serving the same role as a default system environment variable table
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     env: Record<string | number | symbol, any>,
 
     /**
      * state of a session
+     * 
+     * @version 1.3.5
+     * @since 1.3.5
      */
     state: sessionState,
 
 
     /**
      * the title of the window specific to that session
+     * 
+     * @version 1.3.5
+     * @since 1.3.5
      */
     specificWindowTitle: void | string,
 
     /**
      * delegate function that is used to delegate data from input buffers if a proper session state is set
+     * 
+     * @version 1.3.1
+     * @since 1.3.1
      */
     inputDelegateFunction: inputDelegatefunction,
 
     /**
      * delegate function that is used to rejectan  interaction from input buffers if a proper session state is set
+     * 
+     * @version 1.3.1
+     * @since 1.3.1
      */
     inputRejectFunction: inputRejectFunction,
 
 
     /**
      * streams
+     * 
+     * @version 1.3.5
+     * @since 1.3.5
      */
     streams: Record<string, streamData>,
 
     /**
      * information of enable status of user's mouse
+     * 
+     * @version 1.3.5
+     * @since 1.3.5
      */
     mouseStack: mouseStackEntry[],
 
+    /**
+     * An array of delayed logs associated with that session
+     * 
+     * @version 1.3.5
+     * @since 1.3.5
+     */
     logsDelayed: Array<logDelayedEntry>,
     
     [Symbol.toStringTag]: () => string;
@@ -298,44 +439,74 @@ interface terminalSession{
 //    (): string;
 }
 
+/**
+ * information to kick up the terminal (aka create it)
+ * 
+ * @version 1.3.
+ * @since 1.3.0
+ */
 interface terminalCreateData{
 
     /**
      * stdout::file
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     fileout?: Writable | streamWrapper<Writable | typeof process.stdout> | null,
 
     /**
      * stdout
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     out?: Writable | streamWrapper<Writable | typeof process.stdout> | null,
 
     /**
      * stdin
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     in?: typeof process.stdin | streamWrapper<typeof process.stdin> | null,
 
     /**
      * detailed config data
+     * 
+     * @version 1.3.5
+     * @since 1.3.0
      */
     config?: configDataProvide,
     /**
      * the main process of the session. Defaults to node js process
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     process?: typeof process | null,
 
 
     /**
      * NOTE IT DOESNT WORK IN LOW LEVEL APIS. IT WORKS ONLY IN THE MIDDLE AND HIGHER ONES!
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     setupProcessInterrups?: boolean,
     /**
      * NOTE IT DOESNT WORK IN LOW LEVEL APIS. IT WORKS ONLY IN THE MIDDLE AND HIGHER ONES!
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     chwdToSelectedCwd?: boolean,
 
     /**
      * whether the object should skip fixing the config and filling out gaps
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
      */
     trustConfig?: boolean   
 }
@@ -353,7 +524,10 @@ interface terminalCreateData{
  * 
  * @param name terminal name
  * @param data data
- * @returns 
+ * @returns {terminalSession} terminal session
+ * 
+ * @version 1.3.5
+ * @since 1.3.0
  */
 function createNewTerminalData(
     name: string,
@@ -440,7 +614,7 @@ function createNewTerminalData(
         data.in = new streamWrapper(procToUse.stdin);
     }
   
-    // create data
+    // create data @todo create a more optimized object
     const d: terminalSession = {
         sessionName: name,
         config: config,
@@ -527,6 +701,9 @@ function createNewTerminalData(
  * @param name name
  * @param data data
  * @returns session or undefined
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
  */
 function createNewTerminal(name: string, data: terminalCreateData = {}): undefined | terminalSession{
     const dataT = createNewTerminalData(name, data);
@@ -539,6 +716,12 @@ function createNewTerminal(name: string, data: terminalCreateData = {}): undefin
     return t;
 }
 
+/**
+ * It holds all links to terminal sessions
+ * 
+ * @since 1.3.0
+ * @version 1.3.5
+ */
 const terminalSessionObjSaved: Record<string, terminalSession> = {};
 
 /**
@@ -548,6 +731,9 @@ const terminalSessionObjSaved: Record<string, terminalSession> = {};
  * 
  * @param name the name
  * @param data the session
+ * 
+ * @since 1.3.0
+ * @version 1.3.0
  */
 function saveterminalSessionObj(name: string, data: terminalSession){
     terminalSessionObjSaved[name] = data;
@@ -561,6 +747,9 @@ function saveterminalSessionObj(name: string, data: terminalSession){
  * tries to get a session from the name
  * @param name the name
  * @returns session of undefined
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
  */
 function getTerminal(name: string): terminalSession | undefined{
     return terminalSessionObjSaved[name];
@@ -574,6 +763,9 @@ function getTerminal(name: string): terminalSession | undefined{
  * tries to get a session from the name
  * @param name the name
  * @returns session of undefined
+ * 
+ * @version 1.3.7
+ * @since 1.3.0
  */
 function terminalWithThatNameExists(name: string): boolean{
     return Object.hasOwn(terminalSessionObjSaved, name);
@@ -586,8 +778,11 @@ type getTerminalOPJTYPE = string | terminalSession | commandContext | terminalAp
  * @param value Object-like type
  * @param field Field
  * @returns true if exists, otherwise false
+ * 
+ * @version 1.3.7
+ * @since 1.3.7
  */
-function isOwnStringField(value: any, field: string): boolean {
+function isOwnStringField(value: Object, field: string): boolean {
     const key = field.trim();
 
     if (key.length === 0) {
@@ -607,10 +802,11 @@ function isOwnStringField(value: any, field: string): boolean {
  * 
  * @param val value
  * @returns info
+ * 
+ * @version 1.3.7
+ * @since 1.3.0
  */
 function isGetTerminalOPJTYPE(val: any): val is getTerminalOPJTYPE{
-    // console.log(typeof val);
-
     // if(typeof val === "string") return true;
     // if(typeof val === "object"){
     //     if((
@@ -657,10 +853,13 @@ function isGetTerminalOPJTYPE(val: any): val is getTerminalOPJTYPE{
  * 
  * @param d object
  * @returns terminalSession
+ * 
+ * @version 1.3.7
+ * @since 1.3.0
  */
 function getTerminalOPJ(d: getTerminalOPJTYPE): terminalSession{
     // return typeof d === "string" ? getTerminal(d) as terminalSession : d;
-
+    
     if(typeof d === "string") return getTerminal(d) as terminalSession;
     if("_terminalSession" in d) return d._terminalSession;
     if("terminalName" in d && typeof d.terminalName == "string") 
@@ -682,6 +881,10 @@ function getTerminalOPJ(d: getTerminalOPJTYPE): terminalSession{
  * @param name the name of a terminal
  * @param causeError if it should cause error if there was no terminal. It defaults to true
  * @returns if it was successful
+ * 
+ * @version 1.3.0
+ * @sicne 1.3.0
+ * @throws an exception if there's no session (terminal) with that name
  */
 function removeTerminal(name: string, causeError: boolean = true): boolean {
     if (Object.hasOwn(terminalSessionObjSaved, name)) {
@@ -728,6 +931,13 @@ function removeTerminal(name: string, causeError: boolean = true): boolean {
 // }
 
 
+/**
+ * a class to be inherited from that quickly links to a specified terminal (session)
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
+ * @abstract
+ */
 class connectedToSpecificTerminal{
     #sessionName: string;
     #valid: boolean;
@@ -743,6 +953,17 @@ class connectedToSpecificTerminal{
         }
     }
 
+    /**
+     * Try to get the session from saved data
+     * @param from from what
+     * @returns terminalSession
+     * 
+     * @throws logSystemError if the session is invalid 
+     * @private
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     #tryToGetASessionFromThat(from: getTerminalOPJTYPE): terminalSession{
         const s = getTerminalOPJ(from);
 
@@ -753,6 +974,12 @@ class connectedToSpecificTerminal{
         return s;
     }
 
+    /**
+     * Marks internally the session as invalid
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     invalidSession(){
         this.#valid = false;
     }
