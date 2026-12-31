@@ -1,3 +1,13 @@
+/*
+    BASIC log
+
+    PURPOSE: basic logging
+    ESSENTIAL: YES
+    DATE OF CREATION: circa 2024 (as a part of one file system) and circa 2025 as an module
+    WARNINGS: Edit with caution. Those are essential to working of jslogsystem
+    ADDITIONAL INFORMATION: It's built on the assumption that the rest of "basic" stuff is working
+*/
+
 import { logsReceiveType } from "./config.js";
 import { printClearMessage, printTextBox } from "./formatingSessionDependent.js";
 import { connectedToSpecificTerminal, getTerminalOPJ, getTerminalOPJTYPE } from "./programdata.js";
