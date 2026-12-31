@@ -24,6 +24,8 @@ bugfixes:
   * cursor diplay code and color reset code are now properly sent after crashing or exiting. The bug mostly occured on linux
   * unknown command special type return spelling mistake
   * cursorAbsColumn was not exported from texttools
+  * reverse docs misspelling
+  * -§ is now not seen by 'reverse' command as it should
 
 code:
   * code got more beatifued and simplified
@@ -293,7 +295,7 @@ compatibility:
 * consoleShortHand is 100% compatible with node.js console
 * nodeJsConsole is a easy tool to replace node.js console using the orginal node.js console class
 * timers now use "DEFAULT" if label is not specified
-* -§ is now sent instead of -§ to the last command
+* -§ is now sent instead of -T to the last command
 
 
 ## 1.2X
