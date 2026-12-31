@@ -8,9 +8,9 @@
     ADDITIONAL INFORMATION: It's very intertwined with BASIC config
 */
 
-import { createWriteStream, existsSync, writeFileSync } from "fs";
+import { createWriteStream } from "fs";
 import Stream, { Writable } from "stream";
-import { logSystemError, pseudoStreamWriteAble, streamWrapper, withWriteFunc } from "./ultrabasic.js";
+import { logSystemError, streamWrapper, withWriteFunc } from "./ultrabasic.js";
 import { configData, configDataProvide, constructConfig, logsReceiveType } from "./config.js";
 import { inspect, InspectOptions, InspectOptionsStylized } from "util";
 import { consoleColors } from "./texttools.js";
