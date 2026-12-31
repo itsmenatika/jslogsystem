@@ -10,7 +10,7 @@ const commandTable = quickCmdWithAliases("reverse", {
         "",
         "examples:",
         "reverse 2 5 -> 5 2",
-        "revers 52 1 55 242 12 -> 12 242 55 1 52",
+        "reverse 52 1 55 242 12 -> 12 242 55 1 52",
         "",
         "you can also reverse string by using another command: 'parameter $..^'"
     ),
@@ -19,7 +19,7 @@ const commandTable = quickCmdWithAliases("reverse", {
     isAlias: false,
     categories: ["manipulation", "argument", "pipe"],
     callback(args: any[]): any{
-        return args.slice(1).toReversed();
+        return removeInternalArguments(args.slice(1)).toReversed();
     }
 }, ["revr"])
 
