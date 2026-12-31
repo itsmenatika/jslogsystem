@@ -12,7 +12,7 @@ import { logsReceiveType } from "./config.js";
 import { printClearMessage, printTextBox } from "./formatingSessionDependent.js";
 import { connectedToSpecificTerminal, getTerminalOPJ, getTerminalOPJTYPE } from "./programdata.js";
 import { colorTable, terminalStyles } from "./styles/common.js";
-import {clearEntireLineCODE, consoleColor, consoleColors, textBoxPrefix} from "./texttools.js";
+import { consoleColor, consoleColors } from "./texttools.js";
 import { templateReplacer } from "./texttools.js";
 
 /**
