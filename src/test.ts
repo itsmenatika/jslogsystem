@@ -1,3 +1,13 @@
+/*
+    BASIC test
+
+    PURPOSE: a quick file for testing purposes. It's not essential for anything
+    ESSENTIAL: NO
+    DATE OF CREATION: late december of 2026
+    WARNINGS: 
+    ADDITIONAL INFORMATION: You can even delete it
+*/
+
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
