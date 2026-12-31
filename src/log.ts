@@ -12,11 +12,19 @@ import { logsReceiveType } from "./config.js";
 import { printClearMessage, printTextBox } from "./formatingSessionDependent.js";
 import { connectedToSpecificTerminal, getTerminalOPJ, getTerminalOPJTYPE } from "./programdata.js";
 import { colorTable, terminalStyles } from "./styles/common.js";
-import { consoleColor, consoleColors } from "./texttools.js";
+import { allColorType, consoleColor, consoleColors } from "./texttools.js";
 import { templateReplacer } from "./texttools.js";
 
 /**
  * the type of log
+ * 
+ * IN 1.0 INFO, INFORMATION, ERROR, ER, WARNING, WARN, SUCCESS, SUCC, SUC, INTIALIZATION, INIT, INT, CRASH, COUNTER WERE INCLUDED
+ * 1.1.5 introduced GROUP
+ * 1.3.0 introduced TIMER and SINGAL (singal didn't work properly for some time)
+ * 1.3.5 introduced DEBUG
+ * 
+ * @version 1.3.5
+ * @since 1.0
  */
 enum LogType {
     INFO = 0,
@@ -39,8 +47,30 @@ enum LogType {
     DEBUG = 10
 }
 
+/**
+ * Information about the styles of a specified log type
+ * 
+ * @version 1.3.7
+ * @since 1.3.2
+ */
+interface logDataInfo{
+    name: string,
+    color: allColorType,
+    colorSecondary: allColorType,
+    displayed: string,
+    displayedSecond: string
+}
 
-function resolveLogData(type: LogType, data: terminalStyles){
+/**
+ * allows to get information about specified log type from terminal data styles
+ * @param {logType} type the type of log
+ * @param {terminalStyles} data terminal styles data
+ * @returns {logDataInfo} that information
+ * 
+ * @version 1.3.7
+ * @since 1.3.2
+ */
+function resolveLogData(type: LogType, data: terminalStyles): logDataInfo{
     const name = resolveLogType(type);
     const nameL = name.toLowerCase();
     
