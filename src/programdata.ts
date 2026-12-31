@@ -1,3 +1,13 @@
+/*
+    BASIC programdata
+
+    PURPOSE: the maintaining of the session and terminal data. Retrieving session and managing it
+    ESSENTIAL: YES
+    DATE OF CREATION: circa 2024 (as a part of one file system) and circa 2025 as an module
+    WARNINGS: Edit with caution. Those are essential to working of jslogsystem
+    ADDITIONAL INFORMATION: It's very intertwined with BASIC config
+*/
+
 import { createWriteStream, existsSync, writeFileSync } from "fs";
 import Stream, { Writable } from "stream";
 import { logSystemError, pseudoStreamWriteAble, streamWrapper, withWriteFunc } from "./ultrabasic.js";
