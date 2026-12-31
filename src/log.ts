@@ -87,6 +87,9 @@ function resolveLogData(type: LogType, data: terminalStyles): logDataInfo{
  * converts a provided logType to the belonging logType string
  * @param type logType
  * @returns string of that logtype
+ * 
+ * @version 1.3.5
+ * @since 1.1.0
  */
 function resolveLogType(type: LogType): string {
     switch(type){
@@ -120,6 +123,11 @@ function resolveLogType(type: LogType): string {
  * converts a provided logType to the belonging logType color
  * @param type logType
  * @returns color
+ * 
+ * NOTE THAT IT WASN'T properly exported between 1.3.0-1.3.6
+ * 
+ * @version 1.3.5
+ * @since 1.1.0
  */
 function resolveLogColor(type: LogType, table: colorTable): consoleColor {
     switch(type){
@@ -152,6 +160,9 @@ function resolveLogColor(type: LogType, table: colorTable): consoleColor {
 /**
  * class used to tell the localisation of logs. That is an optional class
  * You can still pass strings instead of that!
+ * 
+ * @version 1.3.7
+ * @since 1.1.0
  */
 class logNode{
     // the name of that log
@@ -162,8 +173,9 @@ class logNode{
 
     /**
      * 
-     * @param name the name of the nod
-     * @param parent the parent (optional)
+     * @param {string} name the name of the nod
+     * @param {logNode | undefined | string} parent the parent (optional)
+     * 
      */
     constructor(name: string, parent?: logNode | undefined | string){
         this.name = name;
@@ -173,6 +185,9 @@ class logNode{
     /**
      * gets the node parent
      * @returns parent or undefined if no parent is present
+     * 
+     * @version 1.3.0
+     * @since 1.1.0
      */
     getParent(): undefined | logNode{
         return this.parent;
@@ -180,7 +195,10 @@ class logNode{
 
     /**
      * returns the formatted string using fast algorithm
-     * @returns formatted string
+     * @returns {string} formatted string
+     * 
+     * @version 1.3.7
+     * @since 1.1.0
      */
     toString(): string {
         let toReturn = ""; // create a string
@@ -215,14 +233,38 @@ class logNode{
         return toReturn.slice(0, toReturn.length - 1);
     }
 
+    /**
+     * expands log Node
+     * 
+     * @param {string} by
+     * @returns {logNode} new lognode
+     * 
+     * @version 1.3.6
+     * @since 1.3.6
+     */
     expand(by: string): logNode{
         return new logNode(by, this);
     }
 
+    /**
+     * reduces a logNode
+     * @returns {logNode|undefined} reduced logNode
+     * 
+     * @version 1.3.6
+     * @since 1.3.6
+     */
     reduce(): logNode | undefined{
         return this.parent;
     }
 
+    /**
+     * gets a root
+     * 
+     * @returns {string} root
+     * 
+     * @version 1.3.6
+     * @since 1.3.6
+     */
     getRoot(): string{
         if(!this.parent) return this.name;
 
@@ -242,17 +284,25 @@ class logNode{
 
 /**
  * allows you to write raw logs
- * @param type the type of the log
- * @param message the message
- * @param who the executioner (for the logs). Defaults to "core"
- * @param terminal the name of the terminal
+ * 
+ * You can await it, to be sure that it's flushed, but there's no need.
+ * 
+ * @param {LogType} type the type of the log
+ * @param {string} message the message
+ * @param {string|logNode} who the executioner (for the logs). It defaults to "core"
+ * @param {getTerminalOPJTYPE} terminal the name of the terminal. It defaults to "main"
+ * 
+ * @returns {Promise<void>}
+ * 
+ * @version 1.3.5
+ * @since 1.0.0
  */
 async function log(
     type: LogType, 
     message: string, 
     who: string | logNode = "core",
     terminal: getTerminalOPJTYPE = "main"
-) {
+): Promise<void>{
     // get that terminal
     const terminalData = getTerminalOPJ(terminal);
 
@@ -344,18 +394,21 @@ async function log(
 /**
  * logs an error if the provided condition was not met. Nothing happens if it wasn't
  * It uses logType.ERROR
- * @param condition the condition
- * @param message the message to print
- * @param who the executioner (for the logs). Defaults to "core"
- * @param terminal the name of the terminal
- * @returns True if not met, false if met
+ * @param {boolean} condition the condition
+ * @param {string} message the message to print
+ * @param {string|logNode} who the executioner (for the logs). It defaults to "core.assert"
+ * @param {getTerminalOPJTYPE} terminal the name of the terminal. It defaults to main
+ * @returns {Promise<boolean>} True if not met, false if met
+ * 
+ * @version 1.3.6
+ * @since 1.0.0
  */
 async function assertConsole(
     condition: boolean, 
     message: string, 
     who: string | logNode = "core.assert",
     terminal: getTerminalOPJTYPE = "main"
-){
+): Promise<boolean>{
     if(!condition){
         await log(LogType.ERROR, message, who, terminal);
         return true;
@@ -364,6 +417,17 @@ async function assertConsole(
     return false;
 }
 
+/**
+ * Prints a log with logType INFO
+ * 
+ * @param {string} message 
+ * @param {string|logNode} who it Defualts to "core"
+ * @param {getTerminalOPJTYPE} terminal It defaults to "main"
+ * @returns {Promise<void>}
+ * 
+ * @version 1.3.6
+ * @since 1.0.0
+ */
 async function info(
     message: string, 
     who: string | logNode = "core",
@@ -372,6 +436,17 @@ async function info(
     await log(LogType.INFO, message, who, terminal);
 }
 
+/**
+ * Prints a log with logType ERROR
+ * 
+ * @param {string} message 
+ * @param {string|logNode} who it Defualts to "core"
+ * @param {getTerminalOPJTYPE} terminal It defaults to "main"
+ * @returns {Promise<void>}
+ * 
+ * @version 1.3.6
+ * @since 1.0.0
+ */
 async function error(
     message: string, 
     who: string | logNode = "core",
@@ -380,6 +455,17 @@ async function error(
     await log(LogType.ERROR, message, who, terminal);
 }
 
+/**
+ * Prints a log with logType init
+ * 
+ * @param {string} message 
+ * @param {string|logNode} who it Defualts to "core"
+ * @param {getTerminalOPJTYPE} terminal It defaults to "main"
+ * @returns {Promise<void>}
+ * 
+ * @version 1.3.6
+ * @since 1.0.0
+ */
 async function init(
     message: string, 
     who: string | logNode = "core",
@@ -388,6 +474,17 @@ async function init(
     await log(LogType.INIT, message, who, terminal);
 }
 
+/**
+ * Prints a log with logType WARNING
+ * 
+ * @param {string} message 
+ * @param {string|logNode} who it Defualts to "core"
+ * @param {getTerminalOPJTYPE} terminal It defaults to "main"
+ * @returns {Promise<void>}
+ * 
+ * @version 1.3.6
+ * @since 1.0.0
+ */
 async function warning(
     message: string, 
     who: string | logNode = "core",
@@ -397,6 +494,17 @@ async function warning(
 }
 
 
+/**
+ * Prints a log with logType SUCCESS
+ * 
+ * @param {string} message 
+ * @param {string|logNode} who it Defualts to "core"
+ * @param {getTerminalOPJTYPE} terminal It defaults to "main"
+ * @returns {Promise<void>}
+ * 
+ * @version 1.3.6
+ * @since 1.0.0
+ */
 async function success(
     message: string, 
     who: string | logNode = "core",
@@ -405,6 +513,17 @@ async function success(
     await log(LogType.SUCCESS, message, who, terminal);
 }
 
+/**
+ * Prints a log with logType GROUP
+ * 
+ * @param {string} message 
+ * @param {string|logNode} who it Defualts to "core"
+ * @param {getTerminalOPJTYPE} terminal It defaults to "main"
+ * @returns {Promise<void>}
+ * 
+ * @version 1.3.6
+ * @since 1.3.0
+ */
 async function group(
     message: string, 
     who: string | logNode = "core",
@@ -413,6 +532,17 @@ async function group(
     await log(LogType.GROUP, message, who, terminal);
 }
 
+/**
+ * Prints a log with logType CRASH
+ * 
+ * @param {string} message 
+ * @param {string|logNode} who it Defualts to "core"
+ * @param {getTerminalOPJTYPE} terminal It defaults to "main"
+ * @returns {Promise<void>}
+ * 
+ * @version 1.3.6
+ * @since 1.3.0
+ */
 async function crash(
     message: string, 
     who: string | logNode = "core",
@@ -421,6 +551,17 @@ async function crash(
     await log(LogType.CRASH, message, who, terminal);
 }
 
+/**
+ * Prints a log with logType TIMER
+ * 
+ * @param {string} message 
+ * @param {string|logNode} who it Defualts to "core"
+ * @param {getTerminalOPJTYPE} terminal It defaults to "main"
+ * @returns {Promise<void>}
+ * 
+ * @version 1.3.6
+ * @since 1.3.0
+ */
 async function timer(
     message: string, 
     who: string | logNode = "core",
@@ -435,9 +576,12 @@ async function timer(
  * 
  * allows you to get current debug state or set it
  * 
- * @param newState new state. If undefined it will not change
- * @param terminal terminal session. Defaults to main
- * @returns current debug state
+ * @param {boolean|undefined} newState new state. If undefined it will not change
+ * @param {getTerminalOPJTYPE} terminal terminal session. It defaults to main
+ * @returns {boolean} current debug state
+ * 
+ * @version 1.3.5
+ * @since 1.3.5
  */
 function debugState(newState?: boolean, terminal: getTerminalOPJTYPE = "main"): boolean{
     const ses = getTerminalOPJ(terminal);
@@ -462,8 +606,11 @@ function debugState(newState?: boolean, terminal: getTerminalOPJTYPE = "main"): 
 
 /**
  * checks for current debug state
- * @param terminal terminal session. Defaults to main
- * @returns current debug state
+ * @param {getTerminalOPJTYPE} terminal terminal session. It defaults to main
+ * @returns {boolean} current debug state
+ * 
+ * @version 1.3.5
+ * @since 1.3.5
  */
 function isDebug(terminal: getTerminalOPJTYPE = "main"): boolean{
     const ses = getTerminalOPJ(terminal);
@@ -473,8 +620,11 @@ function isDebug(terminal: getTerminalOPJTYPE = "main"): boolean{
 
 /**
  * ensures that debug state is TRUE
- * @param terminal terminal session. Defaults to main
- * @returns if it was changed
+ * @param {getTerminalOPJTYPE} terminal terminal session. It defaults to main
+ * @returns {boolean} if it was changed
+ * 
+ * @version 1.3.5
+ * @since 1.3.5
  */
 function ensureDebugOn(terminal: getTerminalOPJTYPE = "main"): boolean{
     const ses = getTerminalOPJ(terminal);
@@ -488,8 +638,8 @@ function ensureDebugOn(terminal: getTerminalOPJTYPE = "main"): boolean{
 
 /**
  * ensures that debug state is FALSE
- * @param terminal terminal session. Defaults to main
- * @returns if it was changed
+ * @param {getTerminalOPJTYPE} terminal terminal session. It defaults to main
+ * @returns {boolean} if it was changed
  */
 function ensureDebugOff(terminal: getTerminalOPJTYPE = "main"): boolean{
     const ses = getTerminalOPJ(terminal);
@@ -506,15 +656,19 @@ function ensureDebugOff(terminal: getTerminalOPJTYPE = "main"): boolean{
  * 
  * prints log DEBUG message only if DEBUG STATE is ON
  * 
- * @param message the message to print
- * @param who the executioner (for the logs). Defaults to "core"
- * @param terminal the name of the terminal
+ * @param {string} message the message to print
+ * @param {string|logNode} who the executioner (for the logs). It defaults to "core"
+ * @param {getTerminalOPJTYPE} terminal the name of the terminal
+ * @returns {Promise<void>}
+ * 
+ * @version 1.3.5
+ * @since 1.3.5
  */
 async function debug(
     message: string, 
     who: string | logNode = "core",
     terminal: getTerminalOPJTYPE = "main"
-){
+): Promise<void>{
     const ses = getTerminalOPJ(terminal);
 
     if (!ses.env.DEBUG) {
@@ -525,6 +679,15 @@ async function debug(
 }
 
 type whoType = logNode | string | undefined;
+
+/**
+ * allows you to create a list of "whos"
+ * 
+ * It works as a string only since 1.3.7. Prior to that you have to use getAs()
+ * 
+ * @version 1.3.7
+ * @since 1.3.5
+ */
 class connectedToSpecificLogNode extends connectedToSpecificTerminal{
     #who: whoType = undefined;
 
@@ -553,13 +716,21 @@ class connectedToSpecificLogNode extends connectedToSpecificTerminal{
     getAs(): whoType{
         return this.#who;
     }
+
+    toString(){
+        return this.who;
+    }
 }
 
 /**
+ * allows to delay logs
  * 
- * @param terminal the name of the terminal
- * @param to (optional) to what
- * @returns the previous state before the change
+ * @param {getTerminalOPJTYPE} terminal the name of the terminal. It defaults to "main"
+ * @param {undefined|logsReceiveType} to (optional) to what
+ * @returns {Promise<logsReceiveType>} the previous state before the change
+ * 
+ * @version 1.3.5
+ * @since 1.3.5
  */
 async function logsReceive(terminal: getTerminalOPJTYPE = "main", to?: logsReceiveType): Promise<logsReceiveType>{
     const ses = getTerminalOPJ(terminal);
@@ -579,11 +750,17 @@ async function logsReceive(terminal: getTerminalOPJTYPE = "main", to?: logsRecei
 }
 
 /**
+ * @protected
+ * 
  * tries to resend the delayed logs
  * @param terminal the name of the terminal
+ * @returns {Promise<void>}
+ * 
+ * @version 1.3.5
+ * @since 1.3.5
  */
 
-async function sendDelayedLogs(terminal: getTerminalOPJTYPE = "main"){
+async function sendDelayedLogs(terminal: getTerminalOPJTYPE = "main"): Promise<void>{
     const ses = getTerminalOPJ(terminal);
 
     if (ses.logsDelayed.length === 0) {
@@ -611,5 +788,6 @@ export {
     debug, debugState, ensureDebugOff, ensureDebugOn, isDebug,
 
 
-    logsReceive, sendDelayedLogs
+    logsReceive, sendDelayedLogs,
+    resolveLogColor
 }

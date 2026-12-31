@@ -26,6 +26,7 @@ bugfixes:
   * cursorAbsColumn was not exported from texttools
   * reverse docs misspelling
   * -§ is now not seen by 'reverse' command as it should
+  * resolveLogColor wasn't properly exported
 
 code:
   * code got more beatifued and simplified
