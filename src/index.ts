@@ -149,16 +149,17 @@ export * from "./apis/allApis.js";
 
 export { unregisterInterrups, setUpInterrupsForProcess} from "./interrup.js";
 
-runFrom(process.cwd());
+runFrom(process.cwd()); // saves the first cwd
 
+// STANDALONE EDITION
 (async () => {
     // if it was not exported, then
 if(
     resolve(process.argv[1]) ==
-    resolve(fileURLToPath(import.meta.url))
+    resolve(fileURLToPath(import.meta.url)) // checks whether it was imported or not
 ){
 
-    const grp = allGroup_collection.copy().extend(commandTableInternal);
+    const grp = allGroup_collection.copy().extend(commandTableInternal); // add commands
 
     // grp.registerCommand("ban", {
     //     callback: (data: any[]) => {
@@ -176,6 +177,7 @@ if(
     //     }
     // });
 
+    // creates a quick terminal
     await quickSetup({
         commandTable: grp,
         addProcessEnvToSessionEnv: true,
@@ -184,6 +186,7 @@ if(
     });
 
 
+    // prints basic information about standalone version
     log(LogType.ERROR, "jslogsystem was not exported!");
     log(LogType.INFO, "use 'import [...] from 'jslogsystem' next time!");
     log(LogType.INFO, "examples:\n * import * from 'jslogsystem';\n * import { quickSetup } from 'jslogystem';");
