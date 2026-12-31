@@ -30,11 +30,17 @@ const currentUpTime = Date.now(); // uptime start date
  * returns the current version of log system
  * 
  * example:
- * 
+ * ```js
  * let w = getCurrentVersionOfLogSystem("string");
+ * ```
+ * 
+ * It will firstly look for version using session, if it's not found then it'll return the global variable
  * 
  * @param as string or number 
- * @returns log system version in type depending of selected
+ * @returns log system version in type depending of selected. It will return -1 if as is not "string" or "number"
+ * 
+ * @version 1.3.7
+ * @since 1.2.0
  */
 function getCurrentVersionOfLogSystem(as: "string", session: getTerminalOPJTYPE): string;
 function getCurrentVersionOfLogSystem(as: "number", session: getTerminalOPJTYPE): number;
