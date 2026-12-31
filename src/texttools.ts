@@ -67,7 +67,7 @@ function generateAnsiColor(red: number, green: number, blue: number): consoleCol
  * colors
  * 
  * @version 1.3.0
- * @since 1.0.1
+ * @since 1.0.0
  */
 enum consoleColors{
     Reset = ansiEscape + "[0m",
@@ -281,7 +281,7 @@ function combineColors(...colors: consoleColor[]): consoleColorsMulti{
  * @internal
  * 
  * @version 1.3.0
- * @since 1.0.0
+ * @since 1.3.0
  */
 const minecraftColorPallete: Record<string, consoleColor> = {
     "1": consoleColors.FgBlack,
