@@ -6,6 +6,8 @@ import { smartArgs } from "../tools/argsManipulation.js";
 import { setTimeout as g } from "timers/promises";
 import { runFrom } from "../apis/system/orginalCwd.js";
 import { isWindows } from "../apis/system/osinfo.js";
+import { execve } from "process";
+import { expectedError } from "../apis/allApis.js";
 
 const commandTable = quickCmdWithAliases("restart", {
     usageinfo: "restart",
@@ -38,43 +40,60 @@ const commandTable = quickCmdWithAliases("restart", {
 
             const isWin = isWindows(this.sessionName);//L3
 
-            const child = spawn(
-                isWin ? "cmd.exe" : process.execPath,
-                isWin
-                    ? [
-                        "/c",
-                        process.execPath,
-                        ...process.argv.slice(1),
-                    ]
-                    : process.argv.slice(1),
-                {
-                    stdio: "inherit",
-                    detached: true,
-                    cwd: runFrom()
-                }
-            );
-
-            child.on("error", (err) => {
-                warning(
-                    "FAILED TO RESTART PROCESS: " + err.message,
-                    undefined,
-                    this
+            if(isWin){
+                    const child = spawn(
+                    isWin ? "cmd.exe" : process.execPath,
+                    isWin
+                        ? [
+                            "/c",
+                            process.execPath,
+                            ...process.argv.slice(1),
+                        ]
+                        : process.argv.slice(1),
+                    {
+                        stdio: "inherit",
+                        detached: true,
+                        cwd: runFrom()
+                    }
                 );
-            });
 
-            child.on("spawn", () => {
-                info("NEW PROCESS ID: " + child.pid, "core", this.sessionName);
+                child.on("error", (err) => {
+                    warning(
+                        "FAILED TO RESTART PROCESS: " + err.message,
+                        undefined,
+                        this
+                    );
+                });
 
-                setTimeout(() => {
-                    success("DONE!", "core", this.sessionName);
-                    process.exit(0);
-                }, 100);
-            });
+                child.on("spawn", () => {
+                    info("NEW PROCESS ID: " + child.pid, "core", this.sessionName);
 
-            info("UNREFING CHILD...", "core", this.sessionName);
-            child.unref();
+                    setTimeout(() => {
+                        success("DONE!", "core", this.sessionName);
+                        process.exit(0);
+                    }, 100);
+                });
 
-            success("UNREFING CHILD...", "core", this.sessionName);
+                info("UNREFING CHILD...", "core", this.sessionName);
+                child.unref();
+
+                success("UNREFING CHILD...", "core", this.sessionName);
+            }
+            else{
+                if(!Object.hasOwn(process, "execve")){
+                    return expectedError("execve not supported");
+                }
+                // @ts-ignore
+                process.execve(
+                    process.execPath, 
+                    [
+                        process.execPath,
+                        ...process.execArgv.slice(1)
+                    ],
+                    process.env
+                )
+
+            }
 
         }, "core", false, this.sessionName);
 
