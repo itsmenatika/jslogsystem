@@ -13,11 +13,28 @@ import { cmdcallback, cmdTable, commandCompound, unifiedCommandTypes } from "../
 import { ansiEscape, consoleColors } from "../texttools.js";
 import { logSystemError } from "../ultrabasic.js";
 
-
+/**
+ * options of a command collection
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
+ */
 interface commandCollectionOptions{
+    /**
+     * whether to it is a readonly
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     readonly?: boolean
 }
 
+/**
+ * It's just a completed dataset, not creating one
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
+ */
 type commandCollectionOptionsReq = Required<commandCollectionOptions>;
 
 
@@ -28,16 +45,45 @@ const commandCollectionOptionsReq_DEFAULT: commandCollectionOptionsReq = {
 class commandCollectionError extends logSystemError{};
 
 
-
+/**
+ * a function that is used to filter a command collection
+ * 
+ * @param {unifiedCommandTypes} obj
+ * @param {string} [name] 
+ * @returns {boolean} True to keep it. False to reject it
+ */
 type filterCallback = ((obj: unifiedCommandTypes, name: string) => boolean) | ((obj: unifiedCommandTypes) => boolean);
 
 /**
  * a HIGH Level command Collection
+ * 
+ * @version 1.3.5
+ * @since 1.3.0
  */
 class commandCollection{
+    /**
+     * @private
+     * 
+     * an internal list of commands
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     #cmdTable: cmdTable = {}
+    /**
+     * @private
+     * options
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     #options: commandCollectionOptionsReq;
 
+    /**
+     * 
+     * @param {cmdTable | commandCollection} [from] from what to create
+     * @param {commandCollectionOptions} [options] options
+     */
     constructor(from: cmdTable | commandCollection = {}, options: commandCollectionOptions = {}){
         if(from instanceof commandCollection){
             Object.assign(
@@ -60,19 +106,33 @@ class commandCollection{
     }
 
 
-
+    /**
+     * Gets all names of command
+     * @returns {string[]}
+     * @version 1.3.5
+     * @since 1.3.5
+     */
     keys(){
         return Object.keys(this.#cmdTable);
     }
 
     /**
-     * copies the command list and returns it
-     * @returns the copy
+     * copies a command collection and returns it
+     * @param {commandCollectionOptions} [usedOptions] allows you to change options
+     * @returns {commandCollection} the copy
+     * @version 1.3.0
+     * @since 1.3.0
      */
     copy(usedOptions: commandCollectionOptions = this.#options): commandCollection{
         return new commandCollection(this, usedOptions);
     }
 
+    /**
+     * clears a command collection and returns itself
+     * @returns {commandCollection}
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     clear(): commandCollection{
         if(this.#options.readonly){
             throw new commandCollectionError("That command collection is readonly!");
@@ -83,9 +143,14 @@ class commandCollection{
     }
 
     /**
-     * filters results using a designated function
-     * @param filterFunction a function that takes (name: string, obj: unifiedCommandTypes) and returns boolean
-     * @returns filtered collection
+     * filters results using a designated function and returns it
+     * 
+     * It creates a copy and filters that copy!
+     * 
+     * @param {filterCallback} filterFunction a function that takes (name: string, obj: unifiedCommandTypes) and returns boolean
+     * @returns {commandCollection} filtered collection
+     * @version 1.3.5
+     * @since 1.3.5
      */
     filter(
         filterFunction: filterCallback
@@ -113,8 +178,10 @@ class commandCollection{
      * 
      * NOTE: it does not return a new collection. It edites it!
      * 
-     * @param that other thing to compare with
-     * @returns the edited collection
+     * @param {commandCollection | cmdTable} that other thing to compare with
+     * @returns {commandCollection} the edited collection
+     * @version 1.3.5
+     * @since 1.3.5
      */
     exclude(
         that: commandCollection | cmdTable
@@ -148,8 +215,15 @@ class commandCollection{
 
     /**
      * filters commands by name
-     * @param names names to return
-     * @returns collection with only those names
+     * 
+     * It basically a faster and more elegant of using filter()
+     * 
+     * It returns a copy. It doesn't edit it
+     * 
+     * @param {string[]} names names to return
+     * @returns {commandCollection} collection with only those names
+     * @version 1.3.0
+     * @since 1.3.0
      */
     names(...names: string[]): commandCollection{
         const toCr: cmdTable = {};
@@ -161,7 +235,17 @@ class commandCollection{
         return new commandCollection(toCr, this.#options);
     }
 
-
+    /**
+     * it returns a collection with only one selected  category
+     * 
+     * It returns a copy. It doesn't edit it
+     * 
+     * @param {string} category 
+     * @returns {commandCollection}
+     * @version 1.3.1
+     * @since 1.3.1
+     * @see this.categories
+     */
     category(category: string): commandCollection{
          const toCr: cmdTable = {};
 
@@ -173,6 +257,18 @@ class commandCollection{
 
         return new commandCollection(toCr, this.#options);       
     }
+
+    /**
+     * it returns a collection with only selected categories
+     * 
+     * It returns a copy. It doesn't edit it
+     * 
+     * @param {...string[]} listOfThem 
+     * @returns {commandCollection}
+     * @version 1.3.1
+     * @since 1.3.1
+     * @see this.category
+     */
     categories(...listOfThem: string[]): commandCollection{
          const toCr: cmdTable = {};
 
@@ -194,6 +290,12 @@ class commandCollection{
         return new commandCollection(toCr, this.#options);       
     }
 
+    /**
+     * returns only aliases
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     get aliases(): commandCollection{
         const toRet: cmdTable = {};
 
@@ -206,7 +308,12 @@ class commandCollection{
         return new commandCollection(toRet, this.#options);
     }
 
-
+    /**
+     * returns only orginal commands
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     get orginals(): commandCollection{
         const toRet: cmdTable = {};
 
@@ -219,10 +326,23 @@ class commandCollection{
         return new commandCollection(toRet, this.#options);
     }
 
+    /**
+     * returns the amount of commands
+     * 
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     get length(){
         return Object.keys(this.#cmdTable).length;
     }
 
+    /**
+     * It allows to get saved command table
+     * @param {boolean} [asCopy] Whether to return a copy or an orginal command table. It defaults to true 
+     * @returns {cmdTable}
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     get(asCopy: boolean = true){
         if(asCopy)
         return {...this.#cmdTable};
@@ -235,9 +355,11 @@ class commandCollection{
      * 
      * NOTE: it does not return a new collection. It edites it!
      * 
-     * @param by additional commands
-     * @param edit whether to allow overwritting existing data. It defaults to true. No error is thrown
-     * @returns collection
+     * @param {cmdTable | commandCollection} by additional commands
+     * @param {boolean} [edit] whether to allow overwritting existing data. It defaults to true. No error is thrown
+     * @returns {commandCollection} collection
+     * @version 1.3.0
+     * @since 1.3.0
      */
     extend(by: cmdTable | commandCollection, edit: boolean = false): commandCollection{
         if(this.#options.readonly){
@@ -268,7 +390,17 @@ class commandCollection{
         return this;
     }
 
-
+    /**
+     * allows to remove a command from a collection
+     * @param {string} name 
+     * @param {boolean} [ignoreError] Whether to ignore errors. It defaults to false
+     * @returns {commandCollection}
+     * @throws {commandCollectionError} if a command collection is readonly
+     * @throws {commandCollectionError} if a command with that name doesn't exist. Prior to 1.3.7 it was a logSystemError. It can be supressed with ignoreError
+     * @throws {commandCollectionError} If a command with that name is not changeable. Prior to 1.3.7 it was a logSystemError. It can be supressed with ignoreError
+     * @version 1.3.7
+     * @since 1.3.0
+     */
     removeCommand(name: string, ignoreError: boolean = false): commandCollection{
         if(this.#options.readonly){
             throw new commandCollectionError("That command collection is readonly!");
@@ -276,7 +408,7 @@ class commandCollection{
 
         if(!Object.hasOwn(this.#cmdTable, name)){
             if(!ignoreError){
-                throw new logSystemError(`command named '${name}' doesn't exist`);
+                throw new commandCollectionError(`command named '${name}' doesn't exist`);
             }
 
             return this;
@@ -284,7 +416,7 @@ class commandCollection{
 
         if(!this.#cmdTable[name].changeable){
             if(!ignoreError){
-                throw new logSystemError(`command named '${name}' is not changeable!`);
+                throw new commandCollectionError(`command named '${name}' is not changeable!`);
             }
 
             return this;
@@ -294,6 +426,20 @@ class commandCollection{
         return this;
     }
 
+    /**
+     * allows to remove commands from a collection
+     * 
+     * It relies on this.removeCommand()
+     * 
+     * @param {...string[]} names 
+     * @returns {commandCollection} itself
+     * @throws {commandCollectionError} if a command collection is readonly
+     * @throws {commandCollectionError} if a command with that name doesn't exist. Prior to 1.3.7 it was a logSystemError
+     * @throws {commandCollectionError} If a command with that name is not changeable. Prior to 1.3.7 it was a logSystemError
+     * @version 1.3.0
+     * @since 1.3.0
+     * @see this.removeCommand()
+     */
     removeCommands(...names: string[]): commandCollection{
         if(this.#options.readonly){
             throw new commandCollectionError("That command collection is readonly!");
@@ -306,33 +452,50 @@ class commandCollection{
         return this;
     }
 
+    /**
+     * allows you to register a command
+     * @param {string} name 
+     * @param {unifiedCommandTypes} data 
+     * @param {boolean} [edit] It defaults to false 
+     * @param {boolean} [ignoreError] It Defaults to false
+     * @returns {commandCollection} itself
+     * @throws {commandCollectionError} if that collection is readonly
+     * @throws {commandCollectionError} if that command already exist and edit is false. Prior to 1.3.7 it was logSystemError
+     * @throws {commandCollectionError} if that command does exist and is not changeable and ignoreError is false. Prior to 1.3.7 it was logSystemError
+     * @throws {commandCollectionError} if no callback is set and it's not an alias and ignoreError is false. Prior to 1.3.7 it was logSystemError
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     registerCommand(name: string, data: unifiedCommandTypes, edit: boolean = false, ignoreError: boolean = false): commandCollection{
+        // check whether options is readonly
         if(this.#options.readonly){
             throw new commandCollectionError("That command collection is readonly!");
         }
         
+        // basic checking of ability to edit/add it
         if(Object.hasOwn(this.#cmdTable, name)){
             if(!edit){
-                throw new logSystemError(`command named '${name}' does exist`);
+                throw new commandCollectionError(`command named '${name}' does exist`);
             }
 
             if(!this.#cmdTable[name].changeable){
                 if(!ignoreError){
-                    throw new logSystemError(`command named '${name}' is not changeable!`);
+                    throw new commandCollectionError(`command named '${name}' is not changeable!`);
                 }
 
                return this;
             }
         }
 
-
+        // data verification
         if(!data.isAlias && !data.callback){
             if(!ignoreError)
-            throw new logSystemError("The callback must be set for no alias.");
+            throw new commandCollectionError("The callback must be set for no alias.");
 
             return this;
         }
 
+        // create final data if it's an alias
         if(data.isAlias){
             this.#cmdTable[name] = {
                 usageinfo: undefined,
@@ -352,6 +515,7 @@ class commandCollection{
             return this;
         }
 
+        // create final data in other cases
         // it will WORK, i wont waste 5 hours to try convince typescript
         // @ts-ignore
         this.#cmdTable[name] = {
@@ -372,7 +536,22 @@ class commandCollection{
         return this;
     }
 
-
+    /**
+     * allows you to register a command (short)
+     * 
+     * it built upon this.registerCommand()
+     * 
+     * @param {commandCompound} cmdCom 
+     * @param {boolean} [edit] It defaults to false 
+     * @param {boolean} [ignoreError] It Defaults to false
+     * @returns {commandCollection} itself
+     * @throws {commandCollectionError} if that collection is readonly
+     * @throws {commandCollectionError} if that command already exist and edit is false. Prior to 1.3.7 it was logSystemError
+     * @throws {commandCollectionError} if that command does exist and is not changeable and ignoreError is false. Prior to 1.3.7 it was logSystemError
+     * @throws {commandCollectionError} if no callback is set and it's not an alias and ignoreError is false. Prior to 1.3.7 it was logSystemError
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     registerCommandShort(
         cmdCom: commandCompound, 
         edit: boolean = false,
@@ -383,6 +562,22 @@ class commandCollection{
         return this;
     }
 
+    /**
+     * allows you to register a command (short)
+     * 
+     * it built upon this.registerCommand()
+     * 
+     * @param { Array<commandCompound>} data
+     * @param {boolean} [edit] It defaults to false 
+     * @param {boolean} [ignoreError] It Defaults to false
+     * @returns {commandCollection} itself
+     * @throws {commandCollectionError} if that collection is readonly
+     * @throws {commandCollectionError} if that command already exist and edit is false. Prior to 1.3.7 it was logSystemError
+     * @throws {commandCollectionError} if that command does exist and is not changeable and ignoreError is false. Prior to 1.3.7 it was logSystemError
+     * @throws {commandCollectionError} if no callback is set and it's not an alias and ignoreError is false. Prior to 1.3.7 it was logSystemError
+     * @version 1.3.0
+     * @since 1.3.0
+     */
     multiCommandRegister(
         data: Array<commandCompound>,
         edit: boolean = false,
@@ -405,11 +600,18 @@ class commandCollection{
      * 
      * it doesnt allow you to edit command afterwards by default, due to compatibility reasons!
      * 
-     * @param name the command name
-     * @param usage the command usage
-     * @param shortdesc short description
-     * @param longdesc long description
-     * @param callback callback
+     * It's a function to ease the transition from the old command system!
+     * 
+     * it built upon this.registerCommand()
+     * 
+     * @param {string} name the command name
+     * @param {string} usage the command usage
+     * @param {string} shortdesc short description
+     * @param {string} longdesc long description
+     * @param {cmdcallback} callback callback
+     * @returns {commandCollection} itself
+     * @version 1.3.0 
+     * @since 1.3.0 
      */
     registerCommandLegacy(
         name: string,
