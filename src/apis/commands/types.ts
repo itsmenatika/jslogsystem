@@ -40,8 +40,13 @@ type cmdCallbackResponse = void | boolean | number | string | undefined | null |
 type cmdcallback = ((this: commandContext, args: any[]) => cmdCallbackResponse);
 type cmdCallbackAsync = ((this: commandContext, args: any[]) => Promise<cmdCallbackResponse>);
 
-/**
+ /**
+ * 
  * blank callback, that can be used for testing purposes
+ * 
+ * 
+ * @version 1.0.0
+ * @since 1.0.0
  */
 const blankCallback = (args: any[]) => false;
 

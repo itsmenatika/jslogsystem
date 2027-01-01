@@ -59,17 +59,4 @@ function commandList(): string[]{
     return [...api.getCommandNames()];
 }
 
-/**
- * @deprecated
- * 
- * blank callback, that can be used for testing purposes
- * 
- * COMPATIBILITY NOTE:
- *  Compatibility with this old function has been added in 1.3.7
- * 
- * @version 1.0.0
- * @since 1.0.0
- */
-const blankCallback = (args: string[]) => false;
-
-export {askForLegacy, isCommandRegistered, commandList, blankCallback}
+export {askForLegacy, isCommandRegistered, commandList}
