@@ -3,7 +3,7 @@ import { log, LogType } from "../log.js";
 import { removeInternalArguments, smartArgs } from "../tools/argsManipulation.js";
 import { cmdTableToCommandCompounts, quickCmdWithAliases } from "../tools/commandCreatorTools.js";
 
-const supportedLogTypes = ["info", "error", "warn", "warning", "success", "init", "initialization"];
+const supportedLogTypes = ["info", "error", "warn", "warning", "success", "init", "initialization"].map((s) => s.toUpperCase());
 
 const commandTable = quickCmdWithAliases("log", {
     usageinfo: "log [<--session sessionname>] [<--type info|error|warning|warn|sucess|init|intialization>] <...data>",
