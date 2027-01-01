@@ -12,12 +12,15 @@ api changes:
 
 api added:
   * command global retrieve: commands/globalRetrieve
+  * isWindows() api
 
 
 command added:
   * commandregistry -> manage global registry of commands
   * back -> allows you to go back to the main session (a safer alternative to terminal switch) (can be blocked with terminal blockback)
 
+command changes:
+  * 'bash' alias added to 'cmd' command
 
 bugfixes:
   * json command now properly displays its docs
@@ -27,6 +30,7 @@ bugfixes:
   * reverse docs misspelling
   * -§ is now not seen by 'reverse' command as it should
   * resolveLogColor wasn't properly exported
+  * 'restart' command now properly work on linux
 
 code:
   * code got more beatifued and simplified
