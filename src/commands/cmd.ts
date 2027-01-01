@@ -5,6 +5,7 @@ import { cmdTableToCommandCompounts, quickCmdWithAliases } from "../tools/comman
 import { globalEval } from "../tools/eval.js";
 import { useWith } from "../tools/useWith.js";
 import { isWindows } from "../apis/system/osinfo.js";
+import { expectedError } from "../apis/allApis.js";
 
 const commandTable = quickCmdWithAliases("cmd", {
         usageinfo: "cmd <code...>",
@@ -23,6 +24,10 @@ const commandTable = quickCmdWithAliases("cmd", {
             }
 
             let codeC = toUse.trim();
+
+            if(codeC === ""){
+                return expectedError("usage: cmd <...command>");
+            }
 
             let evalParentC = new logNode("cmd");
             // @ts-ignore
