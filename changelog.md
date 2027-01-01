@@ -32,6 +32,8 @@ bugfixes:
   * -§ is now not seen by 'reverse' command as it should
   * resolveLogColor wasn't properly exported
   * 'restart' command now properly work on linux
+  * 'info' command has now a proper documentation
+  * 'log' command now works again (it didn't work sometimes)
 
 code:
   * code got more beatifued and simplified
