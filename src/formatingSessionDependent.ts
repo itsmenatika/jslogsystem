@@ -1,3 +1,13 @@
+/*
+    BASIC formattingSessionDependent
+
+    PURPOSE: basic text formatting that requires a session data
+    ESSENTIAL: YES
+    DATE OF CREATION: circa 2025
+    WARNINGS: Edit with caution. Those are quite essential to working of jslogsystem
+    ADDITIONAL INFORMATION: It's built on the assumption that the rest of "basic" stuff is working
+*/
+
 import { relative } from "path";
 import { terminalSession } from "./programdata.js";
 import { ansiEscape, clearEntireLineCODE, consoleColors, cursorRel, hideCursorCODE, showCursorCODE, templateReplacer } from "./texttools.js";
