@@ -45,7 +45,7 @@ const commandTable = quickCmdWithAliases("powershell", {
             const isWin = isWindows(this.sessionName);
 
             if(!isWin){
-                throw expectedError("Powershell is only supported on win32");
+                return expectedError("Powershell is only supported on win32");
             }
 
             const {stdout, stderr} = await useWithAsync("Using powershell", async () => {
