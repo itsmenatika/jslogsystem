@@ -7,16 +7,9 @@ import { multiDisplayer } from "../tools/multiDisplayer.js";
 import { cpus, arch, hostname, platform, getPriority, version, machine, loadavg } from "os";
 
 const commandTable = quickCmdWithAliases("info", {
-    usageinfo: "version [-i] [-s] [-u]",
+    usageinfo: "info",
     desc: "information about the system",
-    longdesc: multiLineConstructor("shows the version information",
-        "",
-        "use -i to get int version",
-        "use -s to get string version",
-        "use -u to get user set version data",
-        "",
-        "if piped it uses 'version -i' by default"
-        ),
+    longdesc: multiLineConstructor(),
     hidden: false,
     changeable: false,
     isAlias: false,
