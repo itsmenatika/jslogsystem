@@ -14,6 +14,8 @@ import { getTerminalOPJ, getTerminalOPJTYPE } from "../../programdata.js";
  * checks whether system is windows
  * @param {getTerminalOPJTYPE} session 
  * @returns {boolean}
+ * @version 1.3.7
+ * @since 1.3.7
  */
 function isWindows(session: getTerminalOPJTYPE): boolean{
     const ses = getTerminalOPJ(session);

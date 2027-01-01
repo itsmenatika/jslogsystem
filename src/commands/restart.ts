@@ -5,6 +5,7 @@ import { info, success, warning } from "../log.js";
 import { smartArgs } from "../tools/argsManipulation.js";
 import { setTimeout as g } from "timers/promises";
 import { runFrom } from "../apis/system/orginalCwd.js";
+import { isWindows } from "../apis/system/osinfo.js";
 
 const commandTable = quickCmdWithAliases("restart", {
     usageinfo: "restart",
@@ -35,11 +36,11 @@ const commandTable = quickCmdWithAliases("restart", {
 
             process.title = "jslogsystem";
 
-            const isWindows = process.platform === "win32";
+            const isWin = isWindows(this.sessionName);
 
             const child = spawn(
-                isWindows ? "cmd.exe" : process.execPath,
-                isWindows
+                isWin ? "cmd.exe" : process.execPath,
+                isWin
                     ? [
                         "/c",
                         process.execPath,
