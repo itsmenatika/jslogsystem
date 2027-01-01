@@ -36,7 +36,7 @@ const commandTable = quickCmdWithAliases("restart", {
 
             process.title = "jslogsystem";
 
-            const isWin = isWindows(this.sessionName);
+            const isWin = isWindows(this.sessionName);//L3
 
             const child = spawn(
                 isWin ? "cmd.exe" : process.execPath,

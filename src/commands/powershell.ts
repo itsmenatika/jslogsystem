@@ -7,6 +7,7 @@ import { useWith, useWithAsync } from "../tools/useWith.js";
 import { promisify } from "util";
 import { multiLineConstructor } from "../texttools.js";
 import { expectedError } from "../apis/allApis.js";
+import { isWindows } from "../apis/system/osinfo.js";
 
 const execAsync = promisify(exec);
 
@@ -41,9 +42,9 @@ const commandTable = quickCmdWithAliases("powershell", {
             // // @ts-ignore
             // let answer;
 
-            const isWindows = process.platform === "win32";
+            const isWin = isWindows(this.sessionName);
 
-            if(!isWindows){
+            if(!isWin){
                 throw expectedError("Powershell is only supported on win32");
             }
 
