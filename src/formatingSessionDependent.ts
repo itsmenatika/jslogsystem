@@ -14,7 +14,12 @@ import { ansiEscape, clearEntireLineCODE, consoleColors, cursorRel, hideCursorCO
 import { isTty, withWriteFunc } from "./ultrabasic.js";
 import stringWidth from 'string-width';
 
-
+/**
+ * How something show be printed (It's not about the style, but functionality)
+ * 
+ * @version 1.3.5
+ * @since 1.3.3
+ */
 interface printOptions{
     noCursor?: boolean,
     buffer?: null | boolean
@@ -24,10 +29,14 @@ interface printOptions{
  * generates a new apperance of input textbox for the render
  * 
  * @param text text to be there or undefined. It uses ses.text if undefined was used
- * @param ses 
- * @returns 
+ * @param {terminalSession} ses session 
+ * @param {printOptions} ops - options It's optional
+ * @returns {Promise<string>} formatted string
+ * 
+ * @version 1.3.3
+ * @since 1.3.0
  */
-async function formatPrintTextbox(text: string | undefined, ses: terminalSession, ops: printOptions = {}){
+async function formatPrintTextbox(text: string | undefined, ses: terminalSession, ops: printOptions = {}): Promise<string>{
     const ct = ses.config.styles.colors; // color table
     const loc = relative(ses.config.workingDirectory, ses.procLinked?.cwd() || ""); // get current cwd
 
@@ -130,22 +139,41 @@ async function formatPrintTextbox(text: string | undefined, ses: terminalSession
 }
 
 
-function getTerminalWidth(stream: withWriteFunc){
+/**
+ * used to get a width from an abstract stream
+ * 
+ * @param stream abstract stream
+ * @returns {number} width
+ * 
+ * @version 1.3.3
+ * @since 1.3.3
+ */
+function getTerminalWidth(stream: withWriteFunc): number{
     if(isTty(stream)){
         return stream.columns || 80;
     }
     return Infinity;
 }
 
+/**
+ * generates a clearing message for inputBox
+ * 
+ * @param {terminalSession} ses session
+ * @returns {string[]} data codes
+ * 
+ * @version 1.3.3
+ * @since 1.3.3
+ */
 function getClearMessage(ses: terminalSession): string[]{
+    // get basic data
     const size = stringWidth(ses.previousInputRender);
     const outstream = ses.out.getStream();
     const terminalWidth = getTerminalWidth(outstream);
 
-
+    // get amount of lines that are needed to be cleared
     const linesToClear = terminalWidth === Infinity ? 1 : size / terminalWidth;
 
-
+    // final generation
     const toReturn: string[] = [];
     toReturn.push(clearEntireLineCODE + "\r");
 
@@ -158,14 +186,31 @@ function getClearMessage(ses: terminalSession): string[]{
     return toReturn;
 }
 
-
-function printClearMessage(ses: terminalSession){
+/**
+ * prints a clearing message
+ * @param {terminalSession} ses session
+ * 
+ * @version 1.3.0
+ * @since 1.3.0
+ */
+function printClearMessage(ses: terminalSession): void{
     ses.out.write(getClearMessage(ses).join(""));
     ses.previousInputRender = "";
 }
 
-
-async function printTextBox(ses: terminalSession, ops: printOptions = {}){
+/**
+ * prints a new version of textbox
+ * 
+ * 
+ * @param {terminalSession} ses session
+ * @param {printOptions} ops options
+ * @returns {Promise<void>}
+ * 
+ * @version 1.3.5
+ * @since 1.3.3
+ * @see printViewTextbox
+ */
+async function printTextBox(ses: terminalSession, ops: printOptions = {}): Promise<void>{
     const toReturn: string[] = [];
 
     toReturn.push(...getClearMessage(ses));
