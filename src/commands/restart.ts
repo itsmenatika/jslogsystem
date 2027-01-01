@@ -30,19 +30,35 @@ const commandTable = quickCmdWithAliases("restart", {
         
 
 
-        useWith("restarting process", () => {
+           useWith("restarting process", () => {
             info("CURRENT PROCESS ID: " + process.pid, "core", this.sessionName);
 
             process.title = "jslogsystem";
 
-            const child = spawn("cmd.exe", [
-                "/c",
-                process.execPath,
-                ...process.argv.slice(1),
-            ], {
-                stdio: "inherit",
-                detached: true,
-                cwd: runFrom()
+            const isWindows = process.platform === "win32";
+
+            const child = spawn(
+                isWindows ? "cmd.exe" : process.execPath,
+                isWindows
+                    ? [
+                        "/c",
+                        process.execPath,
+                        ...process.argv.slice(1),
+                    ]
+                    : process.argv.slice(1),
+                {
+                    stdio: "inherit",
+                    detached: true,
+                    cwd: runFrom()
+                }
+            );
+
+            child.on("error", (err) => {
+                warning(
+                    "FAILED TO RESTART PROCESS: " + err.message,
+                    undefined,
+                    this
+                );
             });
 
             child.on("spawn", () => {
@@ -52,13 +68,12 @@ const commandTable = quickCmdWithAliases("restart", {
                     success("DONE!", "core", this.sessionName);
                     process.exit(0);
                 }, 100);
-
             });
 
-        info("UNREFING CHILD...", "core", this.sessionName);
-        child.unref();
-        success("UNREFING CHILD...", "core", this.sessionName);
+            info("UNREFING CHILD...", "core", this.sessionName);
+            child.unref();
 
+            success("UNREFING CHILD...", "core", this.sessionName);
 
         }, "core", false, this.sessionName);
 
