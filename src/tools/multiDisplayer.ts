@@ -1,9 +1,21 @@
+/*
+    TOOLS multiDisplayer
+
+    PURPOSE: make it easy to easily write colored stuff to the stream
+    ESSENTIAL: YES
+    DATE OF CREATION: circa 2024 (as a part of one file system) and circa 2025 as an module (with 1.1.0 version)
+    WARNINGS: 
+    ADDITIONAL INFORMATION: 
+*/
 import { consoleMultiWrite } from "../out.js";
 import { getTerminalOPJTYPE } from "../programdata.js";
 import { consoleColor, consoleColorRGB, consoleColors, consoleColorsMulti } from "../texttools.js";
 
 /**
  * class to easily write colored stuff to the stream
+ * 
+ * @version 1.3.0
+ * @since 1.1.0
  */
 class multiDisplayer{
     private texts: string[] = [];
@@ -30,8 +42,11 @@ class multiDisplayer{
      * 
      * for adding at the beginning, check: unshift()
      * 
-     * @param text the text to be added
-     * @param colors colors|color of that text
+     * @param {string} text the text to be added
+     * @param {consoleColor | consoleColorsMulti} [colors] colors|color of that text. it's optional
+     * 
+     * @version 1.1.0
+     * @since 1.1.0
      */
     push(text: string, colors?: consoleColor | consoleColorsMulti){
         this.texts.push(text);
@@ -47,8 +62,11 @@ class multiDisplayer{
      * 
      * for adding at the last place, check: push()
      * 
-     * @param text the text to be added
-     * @param colors colors|color of that text
+     * @param {string} text the text to be added
+     * @param {consoleColor | consoleColorsMulti} [colors] colors|color of that text. It's optional
+     * 
+     * @version 1.1.2
+     * @since 1.1.2
      */
     unshift(text: string, colors?: consoleColor | consoleColorsMulti){
         this.texts.unshift(text);
@@ -61,7 +79,10 @@ class multiDisplayer{
 
     /**
      * pops the last element and returns it
-     * @returns the popped element in format like: [string, consoleColor | consoleColorsMulti] or [undefined, undefined] if there wasnt any object
+     * @returns {[string, consoleColor | consoleColorsMulti]|[undefined, undefined]} the popped element in format like: [string, consoleColor | consoleColorsMulti] or [undefined, undefined] if there wasnt any object
+     * 
+     * @version 1.1.0
+     * @since 1.1.0
      */
     pop(): [undefined | string, undefined | consoleColor | consoleColorsMulti]{
         return [this.texts.pop(), this.colors.pop()];
@@ -69,7 +90,10 @@ class multiDisplayer{
 
     /**
      * shifts the first element and returns it
-     * @returns the shifted element in format like: [string, consoleColor | consoleColorsMulti] or [undefined, undefined] if there wasnt any object
+     * @returns {[string, consoleColor | consoleColorsMulti]|[undefined, undefined]} the shifted element in format like: [string, consoleColor | consoleColorsMulti] or [undefined, undefined] if there wasnt any object
+     * 
+     * @version 1.1.1
+     * @since 1.1.1
      */
     shift(): [undefined | string, undefined | consoleColor | consoleColorsMulti]{
         return [this.texts.shift(), this.colors.shift()];
@@ -77,7 +101,10 @@ class multiDisplayer{
 
     /**
      * returns the string without color table
-     * @returns the raw string
+     * @returns {string} the raw string
+     * 
+     * @version 1.2.0
+     * @since 1.2.0
      */
     toRawString(): string {
         return this.texts.join("");
@@ -87,8 +114,10 @@ class multiDisplayer{
     /**
      * returns the formated string
      * 
+     * @returns {string} the formated string
      * 
-     * @returns the formated string
+     * @version 1.3.0
+     * @since 1.3.0
      */
     getWhole(): string {
         let ret: string = "";
@@ -106,6 +135,9 @@ class multiDisplayer{
      * allows you to use finally consoleWrite. It's required because js has no constructors
      * @param writeToFile parameter to be passed to consoleWrite. Leave it as undefined to leave it as default
      * @param clearObj whether to clear the arrays on that objects. Defaults to true
+     * 
+     * @version 1.3.0
+     * @since 1.0.0
      */
     useConsoleWrite(
         writeToFile: boolean | undefined = true, 
@@ -127,6 +159,9 @@ class multiDisplayer{
 
     /**
      * clears the whole array
+     * 
+     * @version 1.1.0
+     * @since 1.1.0
      */
     clear(){
         this.texts = [];
