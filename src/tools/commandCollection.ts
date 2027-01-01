@@ -1,3 +1,13 @@
+/*
+    TOOLS commandCollection
+
+    PURPOSE: a tool that treats commands like an array with additional functions
+    ESSENTIAL: YES
+    DATE OF CREATION: circa 2025
+    WARNINGS: A lot of apis relay on this, even though it is a tool to ease operating with commands
+    ADDITIONAL INFORMATION: 
+*/
+
 import { InspectOptions, InspectOptionsStylized, inspect } from "util";
 import { cmdcallback, cmdTable, commandCompound, unifiedCommandTypes } from "../apis/commands/types.js";
 import { ansiEscape, consoleColors } from "../texttools.js";
