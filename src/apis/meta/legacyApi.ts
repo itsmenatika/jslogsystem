@@ -18,7 +18,7 @@ function askForLegacy(from: getTerminalOPJTYPE): Readonly<legacyData>{
  * It checks commands on the "main" session
  * 
  * 
- * Compatibility with this old function has been added in 1.3.76
+ * Compatibility with this old function has been added in 1.3.7
  * 
  * In newer project use commandApi instead
  * 
@@ -45,7 +45,7 @@ function isCommandRegistered(name: string): boolean{
  * It checks commands on the "main" session
  * 
  * 
- * Compatibility with this old function has been added in 1.3.76
+ * Compatibility with this old function has been added in 1.3.7
  * 
  * In newer project use commandApi instead
  * 
@@ -59,5 +59,17 @@ function commandList(): string[]{
     return [...api.getCommandNames()];
 }
 
+/**
+ * @deprecated
+ * 
+ * blank callback, that can be used for testing purposes
+ * 
+ * COMPATIBILITY NOTE:
+ *  Compatibility with this old function has been added in 1.3.7
+ * 
+ * @version 1.0.0
+ * @since 1.0.0
+ */
+const blankCallback = (args: string[]) => false;
 
-export {askForLegacy, isCommandRegistered, commandList}
+export {askForLegacy, isCommandRegistered, commandList, blankCallback}
