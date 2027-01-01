@@ -4,6 +4,7 @@ import { smartArgs } from "../tools/argsManipulation.js";
 import { cmdTableToCommandCompounts, quickCmdWithAliases } from "../tools/commandCreatorTools.js";
 import { globalEval } from "../tools/eval.js";
 import { useWith } from "../tools/useWith.js";
+import { isWindows } from "../apis/system/osinfo.js";
 
 const commandTable = quickCmdWithAliases("cmd", {
         usageinfo: "cmd <code...>",
@@ -27,13 +28,13 @@ const commandTable = quickCmdWithAliases("cmd", {
             // @ts-ignore
             let answer;
 
-            const isWindows = process.platform === "win32";
+            const isWin = isWindows(this.sessionName);
 
-            const toExecCmd = isWindows ?
+            const toExecCmd = isWin ?
             "chcp 65001 > nul && " + codeC : codeC;
 
             useWith("using cmd", () => {
-                answer = execSync(toExecCmd, {shell: isWindows ? "cmd.exe" : "/bin/bash"});
+                answer = execSync(toExecCmd, {shell: isWin ? "cmd.exe" : "/bin/bash"});
 
                 // log(LogType.INFO, `cmd returned with: ${g}`, evalParentC);
             }, evalParentC as any as string, null, this.sessionName);
@@ -42,7 +43,7 @@ const commandTable = quickCmdWithAliases("cmd", {
 
             // }
     }                
-}, ["cmd.exe", "execute", "exec"])
+}, ["cmd.exe", "execute", "exec", "bash"])
 
 
 const compounds = cmdTableToCommandCompounts(commandTable)
