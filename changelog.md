@@ -21,6 +21,7 @@ command added:
 
 command changes:
   * 'bash' alias added to 'cmd' command
+  * 'cmd' now properly displays usage and doesnt throw error without arguments
 
 bugfixes:
   * json command now properly displays its docs
