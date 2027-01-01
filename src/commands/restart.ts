@@ -88,7 +88,7 @@ const commandTable = quickCmdWithAliases("restart", {
                     process.execPath, 
                     [
                         process.execPath,
-                        ...process.execArgv.slice(1)
+                        ...process.argv.slice(1)
                     ],
                     process.env
                 )
