@@ -31,6 +31,9 @@ bugfixes:
 code:
   * code got more beatifued and simplified
 
+compatibility:
+  compatibility for older version increased due to adding back: commandList(), blankCallback and isCommandRegistered()
+
 ### 1.3.6
 
 tools:
