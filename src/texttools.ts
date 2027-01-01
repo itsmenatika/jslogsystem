@@ -227,22 +227,12 @@ function cursorAbsColumn(x: number): string{
 function cursorRel(x: number, y: number): string{
     let s = "";
 
-    // right
-    if(x > 0){
-        s += ansiEscape + "[" + x + "C";
-    }
-    // left
-    else if(x < 0){
-        s += ansiEscape + "[" + -x + "D";
+    if (x != 0) {
+        s += ansiEscape + "[" + Math.abs(x) + (x < 0 ? "D" : "C");
     }
 
-    // top
-    if(y > 0){
-        s += ansiEscape + "[" + y + "C";
-    }
-    // down
-    else if(y < 0){
-        s += ansiEscape + "[" + -y + "D";
+    if (y != 0) {
+        s += ansiEscape + "[" + Math.abs(y) + (y < 0 ? "D" : "C");
     }
 
     return s
