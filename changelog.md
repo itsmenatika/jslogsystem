@@ -32,7 +32,7 @@ code:
   * code got more beatifued and simplified
 
 compatibility:
-  compatibility for older version increased due to adding back: commandList(), blankCallback and isCommandRegistered()
+  compatibility for older version increased due to adding back: commandList(), and isCommandRegistered()
 
 ### 1.3.6
 
