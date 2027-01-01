@@ -3,7 +3,7 @@
 
     PURPOSE: array tools
     ESSENTIAL: YES
-    DATE OF CREATION: circa 2024 (as a part of one file system) and circa 2025 as an module (with 1.1.0 version)
+    DATE OF CREATION: circa 2025
     WARNINGS: 
     ADDITIONAL INFORMATION: 
 */
